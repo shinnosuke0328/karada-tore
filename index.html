@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#4F9886">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="美トレ">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>からだ美トレ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* 方針：あたたかい生成り色の地に、くすみ色の4要素。落ち着いた雰囲気で1カラムのモバイルファースト */
+  --bg:#F5F1EC; --surface:#FFFFFF; --sunk:#ECE5DE; --ink:#2B2530; --muted:#6F6670; --line:#DDD3CB;
+  --fig:#2B2530; --fig-far:#B3A8AE;
+  --tool:#5B8DB5; --flex:#4F9886; --bal:#7B6CC0; --end:#C98552; --str:#C0607A; --rest:#9A9097;
+  --font-d:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;
+  --font-b:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#17141A; --surface:#211D25; --sunk:#2B262F; --ink:#EEE8EC; --muted:#A79DA5; --line:#363039;
+    --fig:#EEE8EC; --fig-far:#6A6069;
+    --tool:#86B5DC; --flex:#6CC2AE; --bal:#A497EC; --end:#E9A774; --str:#E58AA2; --rest:#9A9097;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#17141A; --surface:#211D25; --sunk:#2B262F; --ink:#EEE8EC; --muted:#A79DA5; --line:#363039;
+    --fig:#EEE8EC; --fig-far:#6A6069;
+    --tool:#86B5DC; --flex:#6CC2AE; --bal:#A497EC; --end:#E9A774; --str:#E58AA2; --rest:#9A9097;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-b);line-height:1.7;-webkit-text-size-adjust:100%}
+body{min-height:100%}
+button{font:inherit;color:inherit}
+h1,h2,h3{font-family:var(--font-d);line-height:1.3;text-wrap:balance;margin:0}
+.app{max-width:560px;margin:0 auto;padding:20px 16px 120px}
+.muted{color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid var(--bal);outline-offset:2px;border-radius:8px}
+
+/* ボタン */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;padding:14px 20px;font-weight:700;cursor:pointer;background:var(--ink);color:var(--bg);font-size:16px;min-height:50px}
+.btn.sub{background:var(--surface);color:var(--ink);border:1.5px solid var(--line)}
+.btn.ghost{background:transparent;color:var(--ink);padding:8px 12px;min-height:40px;font-weight:500}
+.btn.small{padding:6px 12px;min-height:34px;font-size:13px;border-radius:10px}
+.btn:active{transform:translateY(1px)}
+
+/* ホーム */
+.hero{display:grid;gap:6px;margin-bottom:22px}
+.hero h1{font-size:30px;font-weight:800;letter-spacing:.02em}
+.hero p{margin:0}
+.goal{display:inline-flex;gap:8px;align-items:center;font-size:13px;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 12px;width:fit-content}
+.els{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 24px}
+.el{background:var(--surface);border-radius:12px;padding:10px 12px;border-left:5px solid var(--c);font-size:12.5px;line-height:1.55}
+.el b{display:block;font-family:var(--font-d);font-size:14px;color:var(--c)}
+.sec-t{font-size:13px;font-weight:700;color:var(--muted);margin:0 0 10px;letter-spacing:.08em}
+.levels{display:grid;gap:12px}
+.lvcard{background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:16px;display:grid;gap:10px;text-align:left;cursor:pointer;width:100%}
+.lvcard:hover{border-color:var(--ink)}
+.lvtop{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.lvname{font-family:var(--font-d);font-size:22px;font-weight:800}
+.lvtime{font-family:var(--font-d);font-weight:700;font-size:18px}
+.lvtime small{font-size:12px;color:var(--muted);font-weight:500}
+.tl{display:flex;height:12px;border-radius:6px;overflow:hidden;gap:2px}
+.tl span{display:block;height:100%}
+.lvbreak{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12.5px;color:var(--muted)}
+.lvbreak i{font-style:normal;display:inline-flex;align-items:center;gap:5px}
+.lvbreak i::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--c)}
+.lvmsg{font-size:12.5px;border-top:1px dashed var(--line);padding-top:8px}
+.stats{display:flex;gap:10px;margin:20px 0 0;flex-wrap:wrap}
+.stat{background:var(--surface);border-radius:12px;padding:10px 14px;font-size:12px;color:var(--muted)}
+.stat b{display:block;font-family:var(--font-d);font-size:22px;color:var(--ink)}
+.foot-links{margin-top:20px;display:flex;gap:8px;flex-wrap:wrap}
+
+/* メニュー確認 */
+.bar{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.bar h2{font-size:20px;flex:1}
+.block{background:var(--surface);border-radius:16px;margin-bottom:12px;overflow:hidden;border:1px solid var(--line)}
+.bhead{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:color-mix(in srgb,var(--c) 12%,transparent);border-bottom:1px solid var(--line)}
+.bhead b{font-family:var(--font-d);color:var(--c);font-size:16px}
+.bhead span{font-size:12.5px;color:var(--muted)}
+.restrow{font-size:12.5px;color:var(--muted);padding:6px 14px;display:flex;align-items:center;gap:8px}
+.restrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--rest)}
+.item{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:10px 14px;border-top:1px solid var(--line)}
+.item:first-of-type{border-top:0}
+.thumb{width:64px;height:54px;background:var(--sunk);border-radius:10px}
+.thumb svg{width:100%;height:100%;display:block}
+.iname{font-weight:700;line-height:1.4}
+.inote{font-size:12px;color:var(--muted);line-height:1.5}
+.tag{display:inline-block;font-size:11px;padding:0 7px;border-radius:6px;background:var(--sunk);color:var(--muted);margin-left:4px;vertical-align:2px;font-weight:500}
+.sticky{position:fixed;left:0;right:0;bottom:0;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--line);padding:12px 16px calc(12px + env(safe-area-inset-bottom))}
+.sticky .in{max-width:560px;margin:0 auto;display:grid;grid-template-columns:1fr 1.4fr;gap:10px}
+
+/* 実行画面 */
+.runtop{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.prog{flex:1;display:flex;gap:2px;height:8px;border-radius:4px;overflow:hidden;position:relative}
+.prog span{display:block;height:100%;background:var(--c);opacity:.25}
+.prog span.done{opacity:1}
+.prog span.cur{opacity:1;background:linear-gradient(90deg,var(--c) var(--p,0%),color-mix(in srgb,var(--c) 25%,transparent) var(--p,0%))}
+.left{font-size:12px;color:var(--muted);min-width:56px;text-align:right}
+.phase{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px;background:color-mix(in srgb,var(--c) 15%,transparent);color:var(--c)}
+.runname{font-size:26px;font-weight:800;margin:6px 0 10px}
+.stage{position:relative;background:var(--surface);border-radius:20px;border:1px solid var(--line);overflow:hidden}
+.stage svg{display:block;width:100%;height:auto;max-height:46vh}
+.banner{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-weight:700;padding:6px 16px;border-radius:999px;font-size:14px;white-space:nowrap;display:none}
+.banner.on{display:block;animation:pop .4s ease-out}
+@keyframes pop{from{transform:translateX(-50%) scale(.8);opacity:0}to{transform:translateX(-50%) scale(1);opacity:1}}
+.sideinfo{position:absolute;right:12px;bottom:10px;font-size:12px;color:var(--muted);background:var(--sunk);padding:2px 10px;border-radius:999px}
+.timerrow{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;margin:14px 0}
+.ring{position:relative;width:118px;height:118px}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .t{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--font-d);font-weight:800;font-size:32px;font-variant-numeric:tabular-nums}
+.target{margin:-4px 0 10px;font-size:15px;font-weight:700;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.target b{font-size:12px;color:var(--c);border:1.5px solid var(--c);border-radius:6px;padding:0 6px}
+.stage.breath svg{max-height:52vh;margin:0 auto}
+.sound{gap:4px}
+.toolnote{margin:0 0 10px;font-size:13.5px;font-weight:700;color:var(--tool)}
+.tooltag{color:var(--tool)}
+.nextlabel{position:absolute;left:12px;top:12px;font-size:13px;font-weight:700;background:var(--ink);color:var(--bg);padding:3px 12px;border-radius:999px;display:none}
+.nextlabel.on{display:block}
+.toolbox ul{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.toolbox li{font-size:18px;font-weight:700;display:flex;align-items:center;gap:10px}
+.toolbox li::before{content:"";width:12px;height:12px;border-radius:3px;background:var(--tool)}
+.quietnote{font-size:12.5px;color:var(--muted);text-align:right;margin:2px 0 0}
+.parts{margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 14px}
+.parts summary{font-weight:700;font-size:14px}
+.pgrid{display:grid;gap:4px;margin-top:8px}
+.prow{display:grid;grid-template-columns:9.5em 1fr 2.5em;gap:8px;align-items:center;font-size:12.5px}
+.prow i{display:block;height:8px;border-radius:4px;background:var(--fig-far);min-width:2px}
+.prow b{text-align:right;font-weight:700}
+.prow.weak span,.prow.weak b{color:var(--str)}
+.prow.weak i{background:var(--str)}
+.focustag{color:var(--str)}
+.warn{color:var(--str)!important}
+.cd{position:absolute;inset:0;display:none;place-items:center;pointer-events:none}
+.cd.on{display:grid}
+.cd span{font-family:var(--font-d);font-weight:800;font-size:96px;line-height:1;color:var(--str);background:color-mix(in srgb,var(--surface) 80%,transparent);border-radius:28px;padding:6px 30px;font-variant-numeric:tabular-nums}
+.speaking{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px;margin:4px 0 0}
+.ring .t small{display:block;font-size:11px;color:var(--muted);font-weight:500;text-align:center;line-height:1}
+.ctrls{display:grid;grid-template-columns:1fr 1.5fr 1fr;gap:8px}
+.ctrls .btn{padding:10px 6px;font-size:14px}
+.sound{display:flex;justify-content:flex-end;margin-top:6px}
+.panel{background:var(--surface);border-radius:16px;padding:14px 16px;border:1px solid var(--line);margin-top:12px}
+.panel h3{font-size:15px;margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.panel h3::before{content:"";width:4px;height:16px;border-radius:2px;background:var(--c,var(--ink))}
+.panel ol,.panel ul{margin:0;padding-left:1.4em;display:grid;gap:6px}
+.panel li{padding-left:2px}
+.panel p{margin:0}
+.lvnote{font-weight:700}
+.care li::marker{content:"！ ";color:var(--str);font-weight:700}
+.restbig{text-align:center;padding:18px 0 6px}
+.restbig .n{font-family:var(--font-d);font-size:72px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.next{display:grid;gap:10px}
+.next .stage svg{max-height:34vh}
+.overlay{position:fixed;inset:0;background:rgba(10,15,18,.55);display:grid;place-items:center;padding:16px;z-index:10}
+.dialog{background:var(--surface);border-radius:18px;padding:20px;max-width:360px;width:100%;display:grid;gap:14px}
+.dialog .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+/* メッセージ */
+.msg{min-height:70vh;display:grid;align-content:center;gap:18px}
+.msgcard{background:var(--surface);border-radius:22px;padding:26px 22px;border:1px solid var(--line);display:grid;gap:12px;position:relative;overflow:hidden}
+.msgcard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--c)}
+.msgtheme{font-size:12.5px;color:var(--c);font-weight:700}
+.msgcard h2{font-size:24px;font-weight:800}
+.msgcard p{margin:0;font-size:16px;line-height:1.9}
+.donebox{display:grid;gap:14px}
+.donebox h1{font-size:28px}
+.donelist{background:var(--surface);border-radius:16px;padding:12px 16px;border:1px solid var(--line)}
+.donelist div{display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:4px 0;border-bottom:1px dashed var(--line)}
+.donelist div:last-child{border:0}
+
+/* 一覧 */
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-bottom:22px}
+.lcard{background:var(--surface);border-radius:14px;border:1px solid var(--line);overflow:hidden}
+.lcard .fig{background:var(--sunk)}
+.lcard .fig svg{display:block;width:100%;height:auto}
+.lcard .b{padding:8px 10px 10px}
+.lcard .n{font-weight:700;font-size:14px;line-height:1.4}
+.lvl{display:flex;gap:4px;margin-top:4px}
+.lvl{flex-wrap:wrap}
+.lvl span{white-space:nowrap;font-size:10.5px;padding:0 6px;border-radius:5px;background:var(--sunk);color:var(--muted)}
+.lvl span.on{background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--c);font-weight:700}
+details.more{grid-column:1/-1}
+details summary{cursor:pointer;font-size:12.5px;color:var(--muted)}
+.lhead{display:flex;align-items:center;gap:8px;margin:18px 0 10px}
+.lhead b{font-family:var(--font-d);color:var(--c);font-size:18px}
+
+@media (prefers-reduced-motion: reduce){ .banner.on{animation:none} }
+@media (max-width:400px){ .runname{font-size:22px} .els{grid-template-columns:1fr} .ring{width:100px;height:100px} .ring .t{font-size:27px} }
+.viewtag{position:absolute;right:12px;top:12px;font-size:12px;color:var(--muted);background:var(--sunk);padding:2px 10px;border-radius:999px}
+.card.picked{border-color:var(--flex)}
+.soundtest{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 6px;font-size:12.5px}
+.card{background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:16px;display:grid;gap:10px}
+
+</style>
+</head>
+<body>
+<main class="app" id="app"></main>
+<div id="ov"></div>
+<script>
+"use strict";
+/* ========== 人体モデル（横向き・正面）とアニメーション ========== */
+const NS="http://www.w3.org/2000/svg", GROUND=186;
+const AK=["t","hd","a1","f1","l1","s1","k1","a2","f2","l2","s2","k2"];
+const rad=a=>a*Math.PI/180;
+const vec=a=>[Math.sin(rad(a)),Math.cos(rad(a))];
+const angOf=(dx,dy)=>Math.atan2(dx,dy)*180/Math.PI;
+function ik(dx,dy,L1,L2,sg){
+  let d=Math.hypot(dx,dy); const phi=angOf(dx,dy);
+  d=Math.max(Math.abs(L1-L2)+0.01,Math.min(d,L1+L2-0.01));
+  const c=(L1*L1+d*d-L2*L2)/(2*L1*d);
+  const al=Math.acos(Math.max(-1,Math.min(1,c)))*180/Math.PI;
+  const u=phi+sg*al; const e=vec(u), tv=vec(phi);
+  const f=angOf(tv[0]*d-e[0]*L1, tv[1]*d-e[1]*L1);
+  return [u,f];
+}
+function resolve(p0){
+  const p=Object.assign({t:180,a1:0,f1:0,a2:0,f2:0,l1:0,s1:0,l2:0,s2:0,lift:0},p0);
+  if(p.hd==null) p.hd=p.t;
+  const fr=p.v==="f", tv=vec(p.t), pr=vec(p.t-90), hw=fr?7:0, sw=fr?13:0;
+  [1,2].forEach(i=>{
+    const sg=i===1?-1:1;
+    if(p["h"+i]){ const sx=tv[0]*40+sg*pr[0]*sw, sy=tv[1]*40+sg*pr[1]*sw;
+      const r=ik(p["h"+i][0]-sx,p["h"+i][1]-sy,26,24,p["bh"+i]??-1); p["a"+i]=r[0]; p["f"+i]=r[1]; }
+    if(p["ft"+i]){ const hx=sg*pr[0]*hw, hy=sg*pr[1]*hw;
+      const r=ik(p["ft"+i][0]-hx,p["ft"+i][1]-hy,36,34,p["bf"+i]??1); p["l"+i]=r[0]; p["s"+i]=r[1]; }
+    if(p["k"+i]==null) p["k"+i]=fr? p["s"+i]+sg*90 : p["s"+i]+90;
+    delete p["h"+i]; delete p["ft"+i];
+  });
+  return p;
+}
+function interp(a,b,u){
+  const o={v:a.v};
+  const keys=new Set([...Object.keys(a),...Object.keys(b)]);
+  keys.forEach(k=>{
+    if(k==="v") return;
+    const x=a[k], y=b[k];
+    if(typeof x!=="number"||typeof y!=="number"){ o[k]=(typeof x==="number")?x:y; return; }
+    if(AK.includes(k)){ const d=((y-x+540)%360+360)%360-180; o[k]=x+d*u; }
+    else o[k]=x+(y-x)*u;
+  });
+  return o;
+}
+const ease=u=>0.5-0.5*Math.cos(Math.PI*u);
+const add=(a,v,l)=>[a[0]+v[0]*l,a[1]+v[1]*l];
+function points(p){
+  const fr=p.v==="f", tv=vec(p.t), pr=vec(p.t-90), hw=fr?7:0, sw=fr?13:0, P={};
+  P.hip=[0,0]; P.neck=add(P.hip,tv,46);
+  const sh=add(P.hip,tv,40);
+  P.sh1=[sh[0]-pr[0]*sw,sh[1]-pr[1]*sw]; P.sh2=[sh[0]+pr[0]*sw,sh[1]+pr[1]*sw];
+  P.hp1=[-pr[0]*hw,-pr[1]*hw]; P.hp2=[pr[0]*hw,pr[1]*hw];
+  [1,2].forEach(i=>{
+    P["el"+i]=add(P["sh"+i],vec(p["a"+i]),26); P["ha"+i]=add(P["el"+i],vec(p["f"+i]),24);
+    P["kn"+i]=add(P["hp"+i],vec(p["l"+i]),36); P["an"+i]=add(P["kn"+i],vec(p["s"+i]),34);
+    P["to"+i]=add(P["an"+i],vec(p["k"+i]),fr?6:10);
+  });
+  P.head=add(P.neck,vec(p.hd),13);
+  let low=-1e9;
+  for(const k in P){ const r=k==="head"?10:(k==="hip"||k==="neck")?6:4; low=Math.max(low,P[k][1]+r); }
+  const X=p.x??120, Y=p.y!=null?p.y:(GROUND-low-(p.lift||0));
+  for(const k in P){ P[k]=[P[k][0]+X,P[k][1]+Y]; }
+  return P;
+}
+const f1=n=>n.toFixed(1);
+const pth=(...pts)=>"M"+pts.map(q=>f1(q[0])+" "+f1(q[1])).join("L");
+
+/* ========== アップ図（手元・足元・体の内側の動きを拡大して見せる） ========== */
+const ZOOM_P={grip:440,wrist:3200,palm:2600,ankle:2400,heel:440,toe:480,rock:600,squeeze:2600,pelvic:4000,drawin:4000,glute:3000,scap:3000,shrug:5000,chin:4000};
+function zoomSVG(type,ms,col,rev){
+  const T=ZOOM_P[type]||2000; let p=(ms%T)/T; if(rev) p=1-p;
+  const c=0.5-0.5*Math.cos(2*Math.PI*p);               /* 0→1→0 */
+  const ink="var(--fig)", L=(x1,y1,x2,y2,w=6,s=ink)=>`<line x1="${f1(x1)}" y1="${f1(y1)}" x2="${f1(x2)}" y2="${f1(y2)}" stroke="${s}" stroke-width="${w}" stroke-linecap="round"/>`;
+  const arrow=(x,y,dx,dy,op=1)=>{ const ex=x+dx, ey=y+dy, a=Math.atan2(dy,dx), h=6;
+    return `<g opacity="${op.toFixed(2)}"><line x1="${f1(x)}" y1="${f1(y)}" x2="${f1(ex)}" y2="${f1(ey)}" stroke="${col}" stroke-width="3" stroke-linecap="round"/><path d="M${f1(ex)} ${f1(ey)}L${f1(ex-h*Math.cos(a-0.5))} ${f1(ey-h*Math.sin(a-0.5))}M${f1(ex)} ${f1(ey)}L${f1(ex-h*Math.cos(a+0.5))} ${f1(ey-h*Math.sin(a+0.5))}" stroke="${col}" stroke-width="3" stroke-linecap="round" fill="none"/></g>`; };
+  const tx=(x,y,t)=>`<text x="${x}" y="${y}" font-size="9" text-anchor="middle" fill="${col}" font-weight="700">${t}</text>`;
+  let h="";
+  if(type==="grip"){ /* 手のひらと指：パー⇔グー */
+    h+=`<rect x="30" y="40" width="34" height="28" rx="7" fill="${ink}"/>`;
+    [34,42,50,58].forEach((x,i)=>{ const len=22-15*c-(i===0||i===3?3:0); h+=L(x,40,x,40-len,6); });
+    h+=L(31,58,31-14*(1-c)+6*c,50-2*c,6);
+    h+=tx(48,10,c>0.5?"グー":"パー");
+  } else if(type==="wrist"){ /* 前腕と手首を曲げる */
+    const a=-15-60*c, r=a*Math.PI/180;
+    h+=L(4,34,50,34,10);
+    const hx=50+26*Math.cos(r)*-1*-1, hy=34-26*Math.sin(r);
+    h+=L(50,34,50+26*Math.cos(-r),34+26*Math.sin(-r),9);
+    h+=arrow(70,20,4*c,14*c+2,0.4+0.6*c);
+    h+=tx(48,64,"指先を手前へ");
+  } else if(type==="palm"){ /* 手のひらを押し合う */
+    const g=2+3*(1-c);
+    h+=`<rect x="${f1(48-g-12)}" y="14" width="12" height="40" rx="5" fill="${ink}"/><rect x="${f1(48+g)}" y="14" width="12" height="40" rx="5" fill="${ink}"/>`;
+    h+=arrow(10,34,14,0,0.4+0.6*c)+arrow(86,34,-14,0,0.4+0.6*c);
+    h+=tx(48,66,"押し合う");
+  } else if(type==="ankle"){ /* 足首を回す：つま先が円を描く */
+    const ang=2*Math.PI*p, toeX=70+8*Math.cos(ang), toeY=46+9*Math.sin(ang);
+    h+=`<ellipse cx="70" cy="46" rx="8" ry="9" fill="none" stroke="${col}" stroke-width="2" stroke-dasharray="3 3"/>`;
+    h+=L(34,4,34,42,10)+L(34,42,toeX,toeY,8);
+    h+=tx(48,68,rev?"逆回し":"つま先で円");
+  } else if(type==="heel"||type==="toe"||type==="rock"){ /* かかと・つま先の上げ下げ */
+    let hu=0,tu=0;
+    if(type==="heel") hu=c; else if(type==="toe") tu=c; else { if(p<0.5) hu=Math.sin(Math.PI*p*2); else tu=Math.sin(Math.PI*(p-0.5)*2); }
+    const heel=[26,60-14*hu], toe=[74,60-16*tu], ank=[30,heel[1]-10+ (tu*2)];
+    h+=L(30,4,ank[0],ank[1],10)+`<path d="M${f1(heel[0])} ${f1(heel[1])}L${f1(toe[0])} ${f1(toe[1])}L${f1(ank[0]+6)} ${f1(ank[1])}Z" fill="${ink}" stroke="${ink}" stroke-width="6" stroke-linejoin="round"/>`;
+    h+=L(6,64,90,64,2,"var(--line)");
+    if(hu>0.05) h+=arrow(16,58,0,-12,hu); if(tu>0.05) h+=arrow(84,58,0,-12,tu);
+    h+=tx(48,76-4,hu>tu?"かかとを上げる":tu>0.05?"つま先を上げる":"");
+  } else if(type==="squeeze"){ /* ひざでこぶしをはさむ */
+    const g=3*c;
+    h+=`<circle cx="${f1(24+g)}" cy="34" r="14" fill="${ink}"/><circle cx="${f1(72-g)}" cy="34" r="14" fill="${ink}"/><rect x="40" y="26" width="16" height="16" rx="4" fill="var(--tool)"/>`;
+    h+=arrow(4,58,12,0,0.4+0.6*c)+arrow(92,58,-12,0,0.4+0.6*c);
+    h+=tx(48,66,"ひざで内側へ");
+  } else if(type==="pelvic"){ /* 骨盤の底を引き上げる */
+    h+=`<path d="M14 10 Q14 52 48 60 Q82 52 82 10" fill="none" stroke="var(--fig-far)" stroke-width="4"/>`;
+    h+=`<path d="M26 ${f1(50-6*c)} Q48 ${f1(62-12*c)} 70 ${f1(50-6*c)}" fill="none" stroke="${col}" stroke-width="6" stroke-linecap="round" opacity="${(0.5+0.5*c).toFixed(2)}"/>`;
+    h+=arrow(48,56,0,-20*c-4,0.3+0.7*c);
+    h+=tx(48,72,"体の底を引き上げる");
+  } else if(type==="drawin"){ /* お腹をへこませる（横から） */
+    const b=12*(1-c);
+    h+=L(24,6,24,62,6,"var(--fig-far)")+`<path d="M60 6 Q${f1(62+b)} 34 60 62" fill="none" stroke="${ink}" stroke-width="6" stroke-linecap="round"/>`;
+    h+=arrow(86,34,-12-6*c,0,0.4+0.6*c);
+    h+=tx(40,72,"おへそを背中へ");
+  } else if(type==="glute"){ /* お尻を締める（後ろから） */
+    const g=4*c;
+    h+=`<ellipse cx="${f1(34+g)}" cy="36" rx="15" ry="18" fill="${ink}"/><ellipse cx="${f1(62-g)}" cy="36" rx="15" ry="18" fill="${ink}"/>`;
+    h+=arrow(4,36,10,0,0.4+0.6*c)+arrow(92,36,-10,0,0.4+0.6*c);
+    h+=tx(48,68,"左右から締める");
+  } else if(type==="scap"){ /* 肩甲骨を寄せる（後ろから） */
+    const g=7*c;
+    h+=L(48,4,48,62,4,"var(--fig-far)");
+    h+=`<path d="M${f1(20+g)} 14 L${f1(40+g)} 14 L${f1(30+g)} 50 Z" fill="${ink}"/><path d="M${f1(76-g)} 14 L${f1(56-g)} 14 L${f1(66-g)} 50 Z" fill="${ink}"/>`;
+    h+=arrow(6,58,10,0,0.4+0.6*c)+arrow(90,58,-10,0,0.4+0.6*c);
+    h+=tx(48,70,"背中の真ん中へ寄せる");
+  } else if(type==="shrug"){ /* 肩をすくめる→ストンと落とす（正面から） */
+    let u; if(p<0.25) u=ease(p/0.25); else if(p<0.6) u=1; else if(p<0.66) u=1-(p-0.6)/0.06; else u=0;
+    const y=50-14*u;
+    h+=`<circle cx="48" cy="20" r="11" fill="${ink}"/>`+L(48,30,48,y,7);
+    h+=`<path d="M12 ${f1(y+10)} Q20 ${f1(y)} 48 ${f1(y)} Q76 ${f1(y)} 84 ${f1(y+10)}" fill="none" stroke="${ink}" stroke-width="8" stroke-linecap="round"/>`;
+    if(p<0.6) h+=arrow(10,58,0,-12,0.4+0.6*u)+arrow(86,58,0,-12,0.4+0.6*u); else h+=arrow(10,46,0,12,1)+arrow(86,46,0,12,1);
+    h+=tx(48,76,p<0.6?"すくめて止める":"ストンと落とす");
+  } else if(type==="chin"){ /* あごを後ろへスライド（横から） */
+    let u; if(p<0.25) u=ease(p/0.25); else if(p<0.65) u=1; else if(p<0.9) u=1-ease((p-0.65)/0.25); else u=0;
+    const cx=54-9*u;
+    h+=`<line x1="54" y1="6" x2="54" y2="62" stroke="var(--line)" stroke-width="2" stroke-dasharray="3 3"/>`;
+    h+=L(40,64,cx-6,40,8)+`<circle cx="${f1(cx)}" cy="28" r="14" fill="${ink}"/>`+L(cx+6,32,cx+18,32,2,"var(--surface)");
+    h+=arrow(84,30,-12,0,0.4+0.6*u);
+    h+=tx(48,76,"あごを後ろへ");
+  }
+  return h;
+}
+
+function propSVG(ex){
+  let h="";
+  const c=ex.chair; if(c){ const bx=c.back==="l"?c.x+3:c.x+c.w-3;
+    h+=`<g stroke="var(--fig-far)" stroke-width="4" stroke-linecap="round"><line x1="${c.x+4}" y1="${c.y+4}" x2="${c.x+4}" y2="${GROUND}"/><line x1="${c.x+c.w-4}" y1="${c.y+4}" x2="${c.x+c.w-4}" y2="${GROUND}"/><line x1="${bx}" y1="${c.y}" x2="${bx}" y2="${c.y-46}"/></g><rect x="${c.x}" y="${c.y}" width="${c.w}" height="6" rx="2" fill="var(--fig-far)"/>`; }
+  const d=ex.desk; if(d){ h+=`<g stroke="var(--fig-far)" stroke-width="4"><line x1="${d.x+5}" y1="${d.y}" x2="${d.x+5}" y2="${GROUND}"/><line x1="${d.x+d.w-5}" y1="${d.y}" x2="${d.x+d.w-5}" y2="${GROUND}"/></g><rect x="${d.x}" y="${d.y}" width="${d.w}" height="7" rx="2" fill="var(--fig-far)"/>`; }
+  return h;
+}
+class Fig{
+  constructor(ex,opt={}){
+    this.ex=ex; this.R=ex.f.map(([p,d])=>({p:resolve(p),d})); this.lf=ex.lf||0;
+    this.mirror=false; this.rev=false; this.ms=0; this.anim=opt.anim!==false;
+    const svg=document.createElementNS(NS,"svg"); svg.setAttribute("viewBox","0 0 240 200");
+    svg.setAttribute("role","img"); svg.setAttribute("aria-label",ex.name+"の動きのイラスト");
+    const col=ex.col||EL[ex.el].c;
+    svg.innerHTML=`<line x1="6" x2="234" y1="${GROUND}" y2="${GROUND}" stroke="${col}" stroke-width="3" stroke-linecap="round" opacity=".55"/>`+
+      `<g class="w">${ex.wall?`<rect x="${ex.wall}" y="30" width="12" height="${GROUND-30}" rx="2" fill="var(--line)"/>`:""}${propSVG(ex)}</g>`;
+    const g=document.createElementNS(NS,"g"); svg.appendChild(g); this.g=g; this.wg=svg.querySelector(".w");
+    const front=this.R[0].p.v==="f", far=front?"var(--fig)":"var(--fig-far)";
+    const mk=(stroke,w)=>{const e=document.createElementNS(NS,"path");e.setAttribute("fill","none");e.setAttribute("stroke",stroke);e.setAttribute("stroke-width",w);e.setAttribute("stroke-linecap","round");e.setAttribute("stroke-linejoin","round");g.appendChild(e);return e;};
+    this.e={armF:mk(far,8),legF:mk(far,9),torso:mk("var(--fig)",front?15:12),legN:mk("var(--fig)",9),armN:mk("var(--fig)",8)};
+    const h=document.createElementNS(NS,"circle"); h.setAttribute("r","10"); h.setAttribute("fill","var(--fig)"); g.insertBefore(h,this.e.legN); this.e.head=h;
+    this.hold=ex.hold||null; this.he=[];
+    if(this.hold==="towel"){ const t=document.createElementNS(NS,"path"); t.setAttribute("fill","none"); t.setAttribute("stroke","var(--tool)"); t.setAttribute("stroke-width","6"); t.setAttribute("stroke-linecap","round"); g.appendChild(t); this.he=[t]; }
+    else if(this.hold){ (this.hold==="bottle1"?[1]:[2,1]).forEach(i=>{ const r=document.createElementNS(NS,"rect"); r.setAttribute("width","8"); r.setAttribute("height","17"); r.setAttribute("rx","3"); r.setAttribute("fill","var(--tool)"); r.dataset.i=i; if(i===2&&!front) r.setAttribute("opacity",".55"); g.appendChild(r); this.he.push(r); }); }
+    this.col=col;
+    if(ex.zoom){
+      const zg=document.createElementNS(NS,"g"); zg.setAttribute("transform","translate(138 6)");
+      zg.innerHTML=`<rect width="96" height="84" rx="10" fill="var(--surface)" stroke="${col}" stroke-width="2"/><text x="8" y="-1" font-size="0"></text>`;
+      const zin=document.createElementNS(NS,"g"); zg.appendChild(zin); svg.appendChild(zg); this.zg=zg; this.zin=zin;
+      const zm=document.createElementNS(NS,"circle"); zm.setAttribute("r","13"); zm.setAttribute("fill","none"); zm.setAttribute("stroke",col); zm.setAttribute("stroke-width","2.5"); zm.setAttribute("stroke-dasharray","4 3"); g.appendChild(zm); this.zm=zm;
+    }
+    this.svg=svg; this.intro=0; for(let i=0;i<this.lf;i++) this.intro+=this.R[i].d;
+    this.ms=this.intro; this.draw();
+  }
+  setMode(mirror,rev){ this.mirror=mirror; this.rev=rev; this.ms=0;
+    const t=mirror?"translate(240 0) scale(-1 1)":""; this.g.setAttribute("transform",t); this.wg.setAttribute("transform",t);
+    if(this.zg) this.zg.setAttribute("transform",mirror?"translate(6 6)":"translate(138 6)"); }
+  poseAt(ms){
+    const R=this.R,n=R.length,lf=this.lf;
+    if(n===1) return R[0].p;
+    if(ms<this.intro){ let acc=0; for(let i=0;i<lf;i++){ if(ms<acc+R[i].d) return interp(R[i].p,R[i+1].p,ease((ms-acc)/R[i].d)); acc+=R[i].d; } }
+    let idx=[]; for(let i=lf;i<n;i++) idx.push(i); if(this.rev) idx.reverse();
+    if(idx.length===1) return R[idx[0]].p;
+    const tot=idx.reduce((s,i)=>s+R[i].d,0); let m=(ms-this.intro)%tot, acc=0;
+    for(let j=0;j<idx.length;j++){ const d=R[idx[j]].d; if(m<acc+d){ const nx=idx[(j+1)%idx.length]; return interp(R[idx[j]].p,R[nx].p,ease((m-acc)/d)); } acc+=d; }
+    return R[idx[0]].p;
+  }
+  draw(){
+    const P=points(this.poseAt(this.ms)), e=this.e;
+    e.armF.setAttribute("d",pth(P.sh2,P.el2,P.ha2)); e.legF.setAttribute("d",pth(P.hp2,P.kn2,P.an2,P.to2));
+    e.torso.setAttribute("d",pth(P.hip,P.neck)+(this.R[0].p.v==="f"?pth(P.sh1,P.sh2)+pth(P.hp1,P.hp2):""));
+    e.legN.setAttribute("d",pth(P.hp1,P.kn1,P.an1,P.to1)); e.armN.setAttribute("d",pth(P.sh1,P.el1,P.ha1));
+    e.head.setAttribute("cx",f1(P.head[0])); e.head.setAttribute("cy",f1(P.head[1]));
+    if(this.zm){ const k=this.ex.zoomAt||"ha1", q=k==="mid"?[(P.hip[0]+P.neck[0])/2+6,(P.hip[1]+P.neck[1])/2+4]:P[k]; this.zm.setAttribute("cx",f1(q[0])); this.zm.setAttribute("cy",f1(q[1]));
+      this.zin.innerHTML=zoomSVG(this.ex.zoom,this.ms,this.col,this.rev); }
+    if(this.hold==="towel"){ const a=P.ha1,b=P.ha2; this.he[0].setAttribute("d",`M${f1(a[0])} ${f1(a[1])}Q${f1((a[0]+b[0])/2)} ${f1((a[1]+b[1])/2+6)} ${f1(b[0])} ${f1(b[1])}`); }
+    else this.he.forEach(r=>{ const h=P["ha"+r.dataset.i]; r.setAttribute("x",f1(h[0]-4)); r.setAttribute("y",f1(h[1]-8)); });
+  }
+}
+
+/* ========== 4つの要素 ========== */
+const EL={
+  flex:{n:"柔軟性",c:"var(--flex)"},
+  bal:{n:"バランス力",c:"var(--bal)"},
+  end:{n:"持久力・心肺機能",c:"var(--end)"},
+  str:{n:"筋力",c:"var(--str)"}
+};
+
+/* ポーズの土台 */
+const S=(o={})=>Object.assign({x:120,lift:0,t:180,a1:-6,f1:-2,a2:6,f2:10,l1:0,s1:0,l2:0,s2:0},o);
+const FR=(o={})=>Object.assign({v:"f",x:120,lift:0,t:180,a1:-10,f1:-6,a2:10,f2:6,l1:-3,s1:-3,l2:3,s2:3},o);
+const HIPS={h1:[4,-4],h2:[6,-4]};
+const sc=a=>S({a1:a,f1:a+168,a2:a+6,f2:a+174});
+const SIT=(o={})=>Object.assign({x:96,lift:0,t:178,hd:180,l1:98,s1:82,k1:172,l2:96,s2:84,k2:170,h1:[-4,2],h2:[-2,2]},o);
+const LIE=(o={})=>Object.assign({x:140,y:180,t:-90,hd:-100,a1:90,f1:90,a2:90,f2:90,l1:150,s1:20,k1:100,l2:150,s2:20,k2:100},o);
+const KN=(o={})=>Object.assign({x:110,lift:0,t:180,a1:-4,f1:0,a2:4,f2:4,l1:0,s1:-90,k1:-90,l2:0,s2:-90,k2:-90},o);
+const HF=(x,y,l2)=>({x,y,t:180,hd:180,ft1:[150-x,182-y],k1:90,ft2:null,l2,s2:-90,k2:-90,h1:[4,-4],h2:[6,-4]});
+const G4=(o={})=>Object.assign({x:140,y:180,t:-90,hd:-100,a1:90,f1:90,a2:90,f2:90},o);
+const CG=(o={})=>Object.assign({x:100,y:146,l2:90,s2:0,k2:90,l1:100,s1:-100,k1:-10,h1:[30,-6],h2:[32,-6]},o);
+const DL=(t,hd)=>S({x:90,t,hd,h1:[86,-7],h2:[88,-7],l1:4,s1:-2,l2:2,s2:-2});
+const P=(o={})=>Object.assign({x:105,y:180,t:90,hd:100,l1:-90,s1:-90,k1:-90,l2:-92,s2:-92,k2:-92},o);
+const BRW=(a1,f1)=>S({x:95,t:110,hd:105,l1:10,s1:-4,l2:-16,s2:-16,k2:60,h2:[61,-6],bh2:1,a1,f1});
+const CHP={x:72,w:52,y:150,back:"l"};
+const CH=(o={})=>Object.assign({x:100,y:146,t:180,hd:180,l1:90,s1:0,k1:90,l2:90,s2:0,k2:90,h1:[26,-4],h2:[28,-4]},o);
+const Q=(o={})=>Object.assign({x:110,lift:0,t:110,hd:100,a1:0,f1:0,a2:0,f2:0,l1:0,s1:-90,k1:-90,l2:0,s2:-90,k2:-90},o);
+const RE=(o={})=>S(Object.assign({l2:22,s2:-22,h1:[4,-4],h2:[6,-4]},o));
+const M=(n,m,arms)=>S({l1:n?m[0]:0,s1:n?m[1]:0,l2:n===2?m[0]:0,s2:n===2?m[1]:0,
+  a1:arms[0],f1:arms[1],a2:arms[2],f2:arms[3]});
+function march(k,s,big){ const fw=big?[50,130]:[30,110], bk=big?[-40,50]:[-30,60];
+  return [S({l1:k,s1:s,a1:bk[0],f1:bk[1],a2:fw[0],f2:fw[1]}), S({a1:0,f1:80,a2:0,f2:80}),
+          S({l2:k,s2:s,a1:fw[0],f1:fw[1],a2:bk[0],f2:bk[1]}), S({a1:0,f1:80,a2:0,f2:80})]; }
+const CL=(o={})=>Object.assign({x:110,lift:0,t:112,hd:110,h1:[40,34],h2:[42,34],ft1:[-65,26],ft2:[-63,26],k1:30,k2:30},o);
+const W=(x,y,t,l)=>({x,y,t,hd:t,l1:l,s1:l,l2:l,s2:l,k1:l+90,k2:l+90,h1:[170-x,78-y],h2:[170-x,80-y]});
+const SQ=(hx,hy,t,a)=>({x:hx,y:hy,t,hd:t+4,ft1:[118-hx,182-hy],ft2:[122-hx,182-hy],k1:90,k2:90,a1:a,f1:a+2,a2:a-4,f2:a});
+const BR=(hx,hy,t,hd,a)=>({x:hx,y:hy,t,hd,ft1:[150-hx,182-hy],ft2:[153-hx,182-hy],k1:90,k2:90,a1:a,f1:a,a2:a,f2:a});
+const KP=(x,t,l,s,hy,hx)=>({x,lift:0,t,hd:t-2,l1:l,s1:s,k1:s,l2:l+2,s2:s+2,k2:s+2,h1:[hx,hy],h2:[hx+2,hy]});
+const LU=(hx,hy,f2x,f2y,k2)=>({x:hx,y:hy,t:178,hd:180,ft1:[130-hx,182-hy],ft2:[f2x-hx,f2y-hy],k1:90,k2,h1:[4,-4],h2:[6,-4]});
+const CR=(t,hd,h)=>({x:112,y:180,t,hd,ft1:[38,2],ft2:[41,2],k1:90,k2:90,h1:h,h2:[h[0]+2,h[1]]});
+const SM=(t,hd,a,l)=>({x:105,y:180,t,hd,a1:a,f1:a,a2:a+2,f2:a+2,l1:l,s1:l,k1:l,l2:l-2,s2:l-2,k2:l-2});
+
+/* ========== 種目データ ==========
+   el: 要素 / sw: "side" 半分の時間で左右を入れ替え・"reverse" 半分で逆回し
+   p: 鍛える部位（5回ごとの見直しに使う） / tip: 目安 / say: 準備中に読み上げる文（25秒前〜5秒前に収まる長さ） */
+const X_=(a,b)=>Object.assign({},a,b);
+const PK=(o={})=>Object.assign({x:110,lift:0,t:117,hd:112,l1:-63,s1:-63,k1:20,l2:-62,s2:-62,k2:20,h1:[36,34],h2:[38,34]},o);
+const EX=[
+/* ---- 柔軟性 ---- */
+{id:"wallpec",el:"flex",name:"胸開きストレッチ（壁）",sw:"side",wall:80,tool:"壁",target:"胸・肩の前",p:["chest","shoulder"],
+ tip:"ひじは肩の高さ。体は少しずつひねる",
+ say:"胸開きストレッチ。壁の横に立ち、壁側の手を肩の高さで後ろにつけます。体を壁と反対へゆっくりひねり、胸の前を伸ばします。肩が痛むときは、手の位置を下げましょう。",
+ f:[[S({x:120,h1:[-30,-40],hd:180}),1200],[S({x:128,t:170,hd:160,l1:10,s1:8,l2:-10,s2:-10,h1:[-38,-38]}),2800],[S({x:130,t:168,hd:158,l1:12,s1:10,l2:-12,s2:-12,h1:[-40,-38]}),2600]],lf:1,
+ steps:["壁の横に立ち、壁側の腕を肩の高さで後ろに伸ばして、手のひらを壁につける。","壁と反対側へ、足からゆっくり体をひねる。","胸の前がじんわり伸びたら止めて、深く呼吸する。","合図で反対側へ。"],
+ care:["肩に痛みが出たら、手の位置を下げる","腰を反らせてひねらない"]},
+{id:"catcow",el:"flex",name:"キャット＆カウ",target:"背中・背骨まわり・お腹",p:["back","waist","core"],
+ tip:"呼吸に合わせて、1往復6〜8秒",
+ say:"キャットアンドカウ。四つ這いで、吐きながら背中を丸め、吸いながら胸を前に出してゆるく反らします。呼吸に合わせてゆっくりくり返します。腰は反らせすぎないようにしましょう。",
+ f:[[Q({t:116,hd:58,a1:2,f1:0,a2:4,f2:2}),3200],[Q({t:104,hd:152,a1:-2,f1:-4,a2:0,f2:-2}),3200]],
+ steps:["四つ這いになる。手は肩の真下、ひざは脚の付け根の真下。","息を吐きながら、おへそをのぞくように背中を丸める。","息を吸いながら、胸を前に出して背中をゆるく反らす。","背骨をひとつずつ動かすイメージで、ゆっくりくり返す。"],
+ care:["腰を強く反らせすぎない","手首が痛いときは、こぶしをついてもOK"]},
+{id:"cobra",el:"flex",name:"コブラのポーズ",target:"お腹・胸・背中",p:["waist","chest","back"],
+ tip:"ひじは軽く曲げたままでOK",
+ say:"コブラのポーズ。うつ伏せで手を胸の横につき、床を押して胸をゆっくり持ち上げます。おへそは床につけたまま、肩は下げます。腰が痛むときは、ひじをついた低い姿勢にしましょう。",
+ f:[[P({t:106,hd:104,h1:[40,3],h2:[42,3]}),2400],[P({t:128,hd:140,h1:[36,3],h2:[38,3]}),2600],[P({t:130,hd:144,h1:[36,3],h2:[38,3]}),2400]],
+ steps:["うつ伏せになり、手を胸の横につく。脚は腰幅。","息を吸いながら、手で床を押して胸をゆっくり持ち上げる。","おへそは床につけたまま、肩を耳から遠ざける。","吐きながら下ろし、またゆっくり持ち上げる。"],
+ care:["腰に痛みが出たら、ひじをついた低い姿勢にする","首だけで上を見ない"]},
+{id:"gassho",el:"flex",name:"合蹠のポーズ",target:"内もも・脚の付け根・骨盤まわり",p:["pelvis","leg"],
+ tip:"背すじを伸ばして座るだけでもOK",
+ say:"合蹠のポーズ。座って足の裏を合わせ、両手で足先を包みます。背すじを伸ばしたまま、脚の付け根から少し前へ倒れます。ひざは手で押し下げず、自然に下がるのを待ちましょう。",
+ f:[[FR({l1:-78,s1:100,l2:78,s2:-100,h1:[-8,-4],h2:[8,-4],hd:180}),2500],[FR({l1:-84,s1:100,l2:84,s2:-100,h1:[-8,-2],h2:[8,-2],hd:174}),2500]],
+ steps:["床に座り、足の裏どうしを合わせて、かかとを体に近づける。","両手で足先を包み、背すじを伸ばす。","息を吐きながら、脚の付け根から上体を少し前へ倒す。","ひざは無理に押さず、重さで自然に下がるのを待つ。"],
+ care:["ひざを手で押し下げない","背中を丸めて倒れない"]},
+{id:"pigeon",el:"flex",name:"鳩のポーズ",sw:"side",tool:"タオル（あれば）",target:"お尻・脚の付け根",p:["glute","pelvis"],
+ tip:"前の脚のひざの角度は、楽な深さで",
+ say:"鳩のポーズ。四つ這いから片ひざを前に出して床に置き、反対の脚を後ろへ伸ばします。両手を前について上体を倒し、お尻の奥を伸ばします。ひざが痛むときは、かかとを体に近づけましょう。",
+ f:[[{x:112,y:170,t:172,hd:176,l1:76,s1:-84,l2:-74,s2:-96,k2:-6,h1:[26,14],h2:[28,14]},1400],[{x:112,y:170,t:130,hd:120,l1:76,s1:-84,l2:-74,s2:-96,k2:-6,h1:[52,14],h2:[54,14]},2800],[{x:112,y:171,t:126,hd:116,l1:76,s1:-84,l2:-74,s2:-96,k2:-6,h1:[54,13],h2:[56,13]},2600]],lf:1,
+ steps:["四つ這いから、片ひざを両手のあいだに出して床に置く。","反対の脚は後ろへまっすぐ伸ばす。","骨盤を正面に向けたまま、両手を前について上体を少し倒す。","お尻の奥が伸びるところで止めて、呼吸する。","合図で脚を入れ替える。"],
+ care:["前の脚のひざに痛みが出たら、かかとを体に近づける","お尻が浮くときは、下にたたんだタオルを敷く"]},
+{id:"psoas",el:"flex",name:"腸腰筋ストレッチ",sw:"side",target:"脚の付け根・太ももの前・腰",p:["pelvis","leg","lowback"],
+ tip:"体重を前へ少し移すだけでOK",
+ say:"腸腰筋ストレッチ。片ひざ立ちで背すじを伸ばし、お尻を締めて骨盤ごと前へ体重を移します。後ろの脚の付け根が伸びたら止めます。腰を反らせないようにしましょう。",
+ f:[[HF(106,144.1,-3.2),1400],[HF(118,146.8,-22.9),2800],[HF(121,148.3,-28.2),2600]],lf:1,
+ steps:["片ひざ立ちになり、前の脚のひざを90度に曲げる。","背すじを伸ばし、お尻を軽く締める。","骨盤ごと、ゆっくり前へ体重を移す。","後ろ脚の付け根が伸びたところで止める。","合図で脚を入れ替える。"],
+ care:["腰を反らせて前に出ない","ひざが痛いときはタオルを下に敷く"]},
+{id:"hamtowel",el:"flex",name:"もも裏ストレッチ",sw:"side",tool:"タオル（なくてもOK）",target:"もも裏・ふくらはぎ・骨盤まわり",p:["leg","pelvis"],
+ tip:"ひざは少し曲がっていてOK",
+ say:"もも裏ストレッチ。仰向けで足の裏にタオルをかけ、その脚を天井に向けて持ち上げます。タオルを軽く引いて、もも裏が伸びたら止めます。反動はつけず、腰は床につけたままにしましょう。",
+ f:[[LIE(),1000],[LIE({l1:186,s1:176,k1:-120,h1:[-2,-18],h2:[0,-18],bh1:1,bh2:1}),2800],[LIE({l1:192,s1:184,k1:-115,h1:[-3,-19],h2:[-1,-19],bh1:1,bh2:1}),2600]],lf:1,
+ steps:["仰向けになり、片足の裏にタオルをかけて両端を持つ（なければ手でもも裏を持つ）。","その脚を天井に向かってゆっくり持ち上げる。","タオルを軽く引き、もも裏が伸びたところで止める。","反対の脚は床に伸ばすか、ひざを立てておく。","合図で脚を入れ替える。"],
+ care:["反動をつけて引かない","腰が床から浮かないようにする"]},
+{id:"twist",el:"flex",name:"仰向け腰ひねり",sw:"side",target:"わき腹・腰・背中",p:["waist","lowback","back"],
+ tip:"ひざが床につかなくてOK",
+ say:"仰向け腰ひねり。仰向けで両ひざを立て、腕を横に広げます。ひざをそろえたまま片側へ倒し、顔は反対へ向けます。肩は床につけたまま、痛みのない範囲で倒しましょう。",
+ f:[[{v:"f",x:140,y:122,t:-90,hd:-90,a1:-178,f1:-178,a2:-2,f2:-2,l1:84,s1:96,k1:90,l2:96,s2:84,k2:90},1400],[{v:"f",x:140,y:122,t:-90,hd:-75,a1:-178,f1:-178,a2:-2,f2:-2,l1:40,s1:60,k1:90,l2:48,s2:66,k2:90},2800],[{v:"f",x:140,y:122,t:-90,hd:-72,a1:-178,f1:-178,a2:-2,f2:-2,l1:34,s1:56,k1:90,l2:42,s2:62,k2:90},2600]],lf:1,view:"上から見た図",
+ steps:["仰向けになり、両ひざを立てる。両腕は横に広げる。","両ひざをそろえたまま、ゆっくり片側へ倒す。","顔は反対側へ向け、両肩は床につけておく。","わき腹から腰が伸びるのを感じて呼吸する。","合図で反対側へ倒す。"],
+ care:["肩が床から浮くほど倒さない","腰に痛みが出たら倒す角度を小さく"]},
+{id:"child",el:"flex",name:"チャイルドポーズ",target:"背中・腰・肩",p:["back","lowback","shoulder"],
+ tip:"お尻がかかとにつかなくてOK",
+ say:"チャイルドポーズ。正座から両手を前へすべらせ、上体を倒します。お尻をかかとの方へ引いて、背中を長く伸ばします。ひざが痛いときは、ひざの間を少し広げましょう。",
+ f:[[KN(),1000],[KN({t:84,hd:78,l1:64,l2:66,h1:[96,16],h2:[98,16]}),2800],[KN({t:82,hd:76,l1:64,l2:66,h1:[100,17],h2:[102,17]}),2600]],lf:1,
+ steps:["正座から、両手を前へすべらせて上体を倒す。","おでこを床に近づけ、腕は前へ長く伸ばす。","お尻をかかとの方へ引き、背中を長く伸ばす。","背中に息を入れるように、ゆっくり呼吸する。"],
+ care:["ひざが痛いときは、ひざの間を広げる","首に力を入れない"]},
+{id:"elbow",el:"flex",name:"肩甲骨回し",sw:"reverse",target:"肩・肩甲骨まわり・首",p:["shoulder","neck","back"],
+ tip:"1周2〜3秒で、できるだけ大きく",
+ say:"肩甲骨回し。両手の指先を肩に乗せ、ひじで大きな円を描くように回します。ひじが後ろに来たら、肩甲骨を真ん中へ寄せます。途中で逆回しにします。首はすくめないようにしましょう。",
+ f:[[sc(0),650],[sc(90),650],[sc(180),650],[sc(270),650]],
+ steps:["両手の指先を、同じ側の肩に乗せる。","ひじで大きな円を描くように、前から上、後ろ、下へ回す。","ひじが後ろに来たとき、肩甲骨を背中の真ん中へ寄せる。","合図で逆回しにする。"],
+ care:["首をすくめない","肩に引っかかりがあれば円を小さく"]},
+{id:"scm",el:"flex",name:"首の前側ストレッチ",target:"首の前・胸の上",p:["neck","chest"],
+ tip:"上を見るのは、楽な角度まで",
+ say:"首の前側ストレッチ。両手を鎖骨の真ん中に重ねて、軽く下へ押さえます。天井を見るように、首をゆっくり後ろへ倒します。勢いはつけず、めまいが出たらすぐにやめましょう。",
+ f:[[S({h1:[9,-30],h2:[11,-30]}),1400],[S({hd:214,h1:[9,-30],h2:[11,-30]}),2800],[S({hd:220,h1:[9,-30],h2:[11,-30]}),2600]],lf:1,
+ steps:["背すじを伸ばして立つか座る。両手を重ねて、鎖骨の真ん中に置く。","手で鎖骨を軽く下へ押さえる。","あごを少し上げ、天井を見るようにゆっくり首を後ろへ倒す。","首の前がじんわり伸びたら止めて呼吸する。","ときどき顔を少し左右に向けて、伸びる場所を変える。"],
+ care:["首を勢いよく倒さない","めまいやしびれが出たらすぐやめる"]},
+{id:"trap",el:"flex",name:"首筋のストレッチ",sw:"side",target:"首の横・肩の上",p:["neck","shoulder"],
+ tip:"手は添えるだけ。引っぱらない",
+ say:"首筋のストレッチ。片手を頭の反対側に添え、頭をゆっくり真横に倒します。反対の手は床へ向かって伸ばし、首から肩を伸ばします。手は添えるだけで、引っぱらないようにしましょう。",
+ f:[[FR(),900],[FR({hd:150,a2:14,f2:10}),2600],[FR({hd:144,a2:16,f2:12}),2600]],lf:1,
+ steps:["背すじを伸ばし、肩の力を抜く。","片手を頭の反対側に添え、頭をゆっくり真横へ倒す。","反対の手は床に向かって下へ伸ばす。","首の横から肩が伸びたところで止めて呼吸する。","合図で反対側へ。"],
+ care:["手で頭を引っぱらない","頭を前後に傾けず、真横に倒す"]},
+{id:"subocc",el:"flex",name:"首の付け根ほぐし",target:"首の後ろ・頭の付け根",p:["neck"],
+ tip:"頭の重さを預けるだけ",
+ say:"首の付け根ほぐし。両手の親指を、後頭部の生え際のくぼみに当てます。顔を少し上に向けて、頭の重さを親指に預けます。強く押しこまず、肩の力を抜いて呼吸しましょう。",
+ f:[[S({h1:[-8,-54],h2:[-6,-54],bh1:1,bh2:1}),1400],[S({hd:194,h1:[-9,-53],h2:[-7,-53],bh1:1,bh2:1}),2800],[S({hd:197,h1:[-9,-53],h2:[-7,-53],bh1:1,bh2:1}),2600]],lf:1,
+ steps:["背すじを伸ばして立つか座る。","両手の親指を、後頭部の髪の生え際のくぼみに当てる。","顔を少しだけ上に向け、頭の重さを親指に預ける。","肩の力を抜いて、ゆっくり呼吸する。ときどき位置を少しずらす。"],
+ care:["強く押しこまない","痛みやしびれが出たらやめる"]},
+{id:"kneehug",el:"flex",name:"膝抱えストレッチ",target:"腰・お尻",p:["lowback","glute"],
+ tip:"ひざは胸に近づく分だけでOK",
+ say:"膝抱えストレッチ。仰向けで両ひざを胸に引き寄せ、両手で抱えます。頭と肩は床につけたまま、腰を床に広げるように深呼吸します。首や肩には力を入れないようにしましょう。",
+ f:[[{x:140,y:178,t:-88,hd:-100,l1:-146,s1:62,k1:150,l2:-148,s2:60,k2:148,h1:[-17,-28],h2:[-15,-28]},2800],[{x:140,y:178,t:-88,hd:-100,l1:-154,s1:58,k1:146,l2:-156,s2:56,k2:144,h1:[-21,-30],h2:[-19,-30]},2800]],
+ steps:["仰向けになり、両ひざを胸に引き寄せる。","両手でひざを抱える（届かなければ、もも裏を持つ）。","頭と肩は床につけたまま、腰を床に広げるイメージ。","ゆっくり深呼吸し、ときどき小さく左右に揺れる。"],
+ care:["首や肩に力を入れない","お腹が苦しいときは、引き寄せを弱める"]},
+{id:"glute4",el:"flex",name:"仰向け4の字ストレッチ",sw:"side",target:"お尻・脚の付け根の外側",p:["glute","pelvis"],
+ tip:"足首を反対のひざに乗せるだけでもOK",
+ say:"仰向け4の字ストレッチ。仰向けで片方の足首を反対のひざに乗せ、下の脚の太ももを抱えます。胸の方へ引き寄せて、お尻を伸ばします。ひざが痛むときは、引き寄せを弱めましょう。",
+ f:[[G4({l2:150,s2:20,k2:100,l1:100,s1:-145,k1:-60}),1200],[G4({l2:-150,s2:110,k2:200,l1:150,s1:-90,k1:-30,h1:[-9,-15],h2:[-7,-15]}),2800],[G4({l2:-156,s2:106,k2:196,l1:146,s1:-94,k1:-34,h1:[-10,-17],h2:[-8,-17]}),2600]],lf:1,
+ steps:["仰向けでひざを立て、片方の足首を反対のひざの上に乗せる（4の字）。","下の脚を床から浮かせ、太ももの裏を両手で抱える。","胸の方へゆっくり引き寄せ、お尻が伸びたところで止める。","頭と肩は床につけたまま呼吸する。","合図で脚を入れ替える。"],
+ care:["ひざに痛みが出たら引き寄せを弱める","頭を起こして首に力を入れない"]},
+{id:"shrug",el:"flex",name:"肩すくめ脱力",zoom:"shrug",zoomAt:"neck",target:"肩・首",p:["shoulder","neck"],
+ tip:"すくめて3秒、ストンと脱力",
+ say:"肩すくめ脱力。息を吸いながら両肩を耳に近づけるようにすくめ、3秒止めます。吐きながら一気にストンと落とし、力が抜けた感覚を味わいます。肩が痛むときは、すくめる強さを弱めましょう。",
+ f:[[FR(),2500],[FR({t:181,hd:181}),2500]],
+ steps:["足を腰幅に開いて立ち、腕は体の横に下ろす。","息を吸いながら、両肩を耳に近づけるようにギュッとすくめる。","そのまま3秒止める。","息を吐きながら、一気にストンと肩を落とす。","落としたあと2〜3秒、力が抜けた感覚を味わってからくり返す。"],
+ care:["首を縮めすぎない","肩に痛みがあれば、すくめる強さを弱める"]},
+{id:"chintuck",el:"flex",name:"チンタック",zoom:"chin",zoomAt:"head",target:"首の後ろ・姿勢",p:["neck","back"],
+ tip:"5秒キープを、ゆっくりくり返す",
+ say:"チンタック。背すじを伸ばし、目線はまっすぐ前へ向けます。そのまま、あごを後ろへスライドさせて5秒止め、ゆっくり戻します。下を向いてあごを引かないようにしましょう。",
+ f:[[S(),2500],[S({t:181}),2500]],
+ steps:["背すじを伸ばして立つか座り、目線をまっすぐ前へ。","目線は水平のまま、あごを後ろへスライドさせる（軽い二重あごの形）。","首の後ろが長く伸びたところで5秒止める。","ゆっくり戻して、くり返す。"],
+ care:["下を向いてあごを引かない","首に痛みが出たら動きを小さく"]},
+
+{id:"towelchest",el:"flex",name:"タオル胸開き",tool:"タオル（なくてもOK）",target:"胸・デコルテ・肩の前",p:["chest","shoulder"],
+ tip:"胸を斜め上へ。腕は無理に上げない",
+ say:"タオル胸開き。背中側でタオルの両端を持ち、腕を後ろへ伸ばします。胸を斜め上へ向けて開きながら、腕を少しずつ後ろへ持ち上げます。肩が痛むときは、タオルの幅を広く持ちましょう。",
+ f:[[S({h1:[-20,8],h2:[-18,8]}),1400],[S({t:184,hd:194,h1:[-34,-6],h2:[-32,-6]}),2800],[S({t:185,hd:196,h1:[-36,-10],h2:[-34,-10]}),2600]],lf:1,
+ steps:["足を腰幅に開いて立ち、背中側でタオルの両端を持つ（なければ両手を組む）。","ひじを伸ばし、肩甲骨を背中の真ん中へ寄せる。","胸を斜め上へ向けて開きながら、腕を少しずつ後ろへ持ち上げる。","胸の前からデコルテが伸びたところで止めて、呼吸する。"],
+ care:["腰を反らせて胸を開かない","肩が痛むときは、タオルの幅を広く持つ"]},
+{id:"threadopen",el:"flex",name:"四つ這いの胸開き",sw:"side",target:"胸・デコルテ・背中",p:["chest","back"],
+ tip:"手を天井へ伸ばし、目線も手の先へ",
+ say:"四つ這いの胸開き。四つ這いから片手を天井へ伸ばし、胸を横へ開きます。目線は伸ばした手の先へ。床についた手で床を押して、胸の前を伸ばしましょう。",
+ f:[[Q(),1500],[Q({a1:176,f1:176,hd:150}),700],[Q({a1:176,f1:176,hd:150}),1500]],
+ steps:["四つ這いになる。手は肩の真下、ひざは脚の付け根の真下。","息を吸いながら、片手を天井へ向かって伸ばし、胸を横へ開く。","目線は伸ばした手の先へ。床についた手でしっかり床を押す。","吐きながら手を戻し、くり返す。合図で反対側へ。"],
+ care:["腰をひねりすぎない","首を勢いよく回さない"]},
+{id:"sidebend",el:"flex",name:"わき腹伸ばし",sw:"side",target:"わき腹・くびれ・背中",p:["waist","back"],
+ tip:"体を前に倒さず、真横へ",
+ say:"わき腹伸ばし。足を腰幅に開いて立ち、片腕を頭の上へ伸ばします。上へ引き上げてから、体を真横へゆっくり倒し、わき腹を伸ばします。体が前に倒れないようにしましょう。",
+ f:[[FR(),800],[FR({t:160,hd:155,a1:170,f1:150,a2:18,f2:12,x:116}),2800],[FR({t:154,hd:150,a1:165,f1:142,a2:20,f2:14,x:115}),2600]],lf:1,
+ steps:["足を腰幅に開いて立ち、片腕を頭の上へ伸ばす。","反対の手は腰に添える。","腕を上へ引き上げてから、体を真横へゆっくり倒す。","わき腹が伸びたところで止めて、呼吸する。合図で反対側へ。"],
+ care:["体を前や後ろに倒さない","腰が痛むときは倒す角度を小さく"]},
+/* ---- バランス力 ---- */
+{id:"tree",el:"bal",name:"木のポーズ",sw:"side",target:"足首・内もも・体幹",p:["core","leg","pelvis"],
+ tip:"足は、ふくらはぎに当てるだけでもOK",
+ say:"木のポーズ。片脚に体重を乗せ、反対の足の裏を軸脚の内ももか、ふくらはぎに当てます。胸の前で手を合わせ、前の一点を見ます。ふらつくときは壁の近くで行いましょう。",
+ f:[[FR({l1:-62,s1:58,h1:[-2,-30],h2:[2,-30]}),2600],[FR({l1:-62,s1:58,h1:[-3,-88],h2:[3,-88]}),2600]],
+ steps:["まっすぐ立ち、片脚に体重を乗せる。","反対の足の裏を、軸脚の内もも（またはふくらはぎ）に当てる。ひざの横は避ける。","胸の前で手を合わせ、目線は前の一点を見る。","安定したら、手を頭の上へ伸ばしてみる。","合図で脚を入れ替える。"],
+ care:["ふらつくときは壁の近くで行う","足をひざの横に当てない"]},
+{id:"warrior3",el:"bal",name:"戦士のポーズ3",sw:"side",target:"お尻・もも裏・背中・体幹",p:["glute","leg","back","core"],
+ tip:"上体は斜めくらいまででOK",
+ say:"戦士のポーズ3。片脚に体重を乗せ、腕を前へ伸ばしながら上体を倒し、反対の脚を後ろへ伸ばします。頭からかかとまで一直線を目指します。ふらつくときは壁に片手をつきましょう。",
+ f:[[S(),1000],[S({t:96,hd:94,l1:-84,s1:-84,k1:0,l2:5,s2:-3,a1:96,f1:96,a2:93,f2:93}),2400],[S({t:94,hd:92,l1:-86,s1:-86,k1:0,l2:6,s2:-4,a1:95,f1:95,a2:92,f2:92}),2400]],lf:1,
+ steps:["まっすぐ立ち、片脚に体重を乗せる。","両腕を前へ伸ばしながら、上体を前に倒す。","同時に反対の脚を後ろへ伸ばし、頭からかかとまで一直線を目指す。","骨盤は床と平行のまま、数秒ずつキープする。","合図で脚を入れ替える。"],
+ care:["軸脚のひざは軽くゆるめる","ふらつくときは壁に片手をつく"]},
+{id:"birddog",el:"bal",name:"バードドッグ",sw:"side",target:"背中・お尻・体幹・腰",p:["back","glute","core","lowback"],
+ tip:"伸ばして3秒キープ",
+ say:"バードドッグ。四つ這いでお腹に力を入れ、片手を前へ、反対の脚を後ろへ、床と平行に伸ばします。3秒キープしてゆっくり戻します。腰が反らないように気をつけましょう。",
+ f:[[Q(),1200],[Q({a1:96,f1:96,l2:-92,s2:-92,k2:-92}),1400],[Q({a1:96,f1:96,l2:-92,s2:-92,k2:-92}),1200]],
+ steps:["四つ這いになり、お腹に軽く力を入れる。","片手を前へ、反対の脚を後ろへ、床と平行に伸ばす。","腰が反らないよう、3秒キープしてゆっくり戻す。","同じ側を時間の半分くり返し、合図で反対の手足へ。"],
+ care:["腰を反らせない","ぐらつくときは、腕だけ・脚だけから始める"]},
+{id:"sldl",el:"bal",name:"片脚デッドリフト",sw:"side",target:"お尻・もも裏・足首",p:["glute","leg"],
+ tip:"3秒で倒れて、2秒で戻る",
+ say:"片脚デッドリフト。片脚で立ち、背すじを伸ばしたまま脚の付け根から上体を前へ倒します。お尻と裏ももを使って、ゆっくり起き上がります。背中は丸めないようにしましょう。",
+ f:[[S({l2:6,s2:-4}),1500],[S({t:98,hd:96,l1:-80,s1:-80,k1:0,l2:10,s2:-6,a1:4,f1:2,a2:8,f2:4}),700],[S({t:98,hd:96,l1:-80,s1:-80,k1:0,l2:10,s2:-6,a1:4,f1:2,a2:8,f2:4}),1300]],
+ steps:["片脚で立ち、軸脚のひざを軽くゆるめる。","背すじを伸ばしたまま、脚の付け根から上体を前へ倒す。","反対の脚は後ろへ伸ばしてバランスをとる。","お尻と裏ももを使って、ゆっくり起き上がる。","合図で脚を入れ替える。"],
+ care:["背中を丸めない","ふらつくときは、後ろの足先を床につけてもOK"]},
+{id:"rope",el:"bal",name:"綱渡り歩き",target:"足首・体幹・骨盤まわり",p:["core","pelvis","leg"],
+ tip:"5〜6歩進んだら向きを変える",
+ say:"綱渡り歩き。一直線の上を、前の足のかかとを後ろのつま先にくっつけながら、ゆっくり歩きます。目線は前、両手は横に広げます。周りに物がない場所で行いましょう。",
+ f:[[S({l1:7,s1:7,l2:-7,s2:-7,a1:-14,f1:-14,a2:14,f2:14}),900],[S({l1:3,s1:3,l2:12,s2:-35,a1:-14,f1:-14,a2:14,f2:14}),900],[S({l1:-7,s1:-7,l2:7,s2:7,a1:-14,f1:-14,a2:14,f2:14}),900],[S({l1:12,s1:-35,l2:3,s2:3,a1:-14,f1:-14,a2:14,f2:14}),900]],
+ steps:["床の一直線をイメージして立つ。","前の足のかかとを、後ろの足のつま先にくっつけるように一歩出す。","目線は前、両手は横に広げてバランスをとる。","ゆっくり5〜6歩進んだら、向きを変えて戻る。"],
+ care:["周りに物がない場所で行う","ふらついたら止まって立て直す"]},
+{id:"planktap",el:"bal",name:"プランク肩タッチ",target:"体幹・お腹・肩・二の腕",p:["core","waist","shoulder","arm"],
+ tip:"ひざをついてもOK。ゆっくり交互に",
+ say:"プランク肩タッチ。手を肩の真下について腕を伸ばしたプランクになり、片手で反対の肩にタッチします。骨盤を揺らさないよう、ゆっくり交互に行います。きついときはひざをつきましょう。",
+ f:[[PK(),700],[PK({h1:[30,-14],bh1:1}),800],[PK(),700],[PK({h2:[32,-14],bh2:1}),800]],
+ steps:["手を肩の真下について、腕を伸ばしたプランクになる（ひざをついてもOK）。","足は腰幅より少し広めにして安定させる。","骨盤が左右に揺れないように、片手で反対の肩にタッチする。","手を戻して、反対の手でタッチ。ゆっくり交互にくり返す。"],
+ care:["お尻を高く上げすぎない","腰が反ったら、ひざをつく"]},
+{id:"slbridge",el:"bal",name:"片脚ヒップリフト",sw:"side",target:"お尻・もも裏・体幹",p:["glute","leg","core"],
+ tip:"お尻は少し浮かせるだけでもOK",
+ say:"片脚ヒップリフト。仰向けでひざを立て、片脚を天井へ伸ばします。床についた足で押してお尻を持ち上げ、左右の腰の高さをそろえて2秒止めます。腰は反らせないようにしましょう。",
+ f:[[X_(BR(110,180,-90,-100,90),{ft2:null,l2:140,s2:140,k2:230}),1500],[X_(BR(108,158,-65.6,-95,81),{ft2:null,l2:116,s2:116,k2:206}),1000],[X_(BR(108,158,-65.6,-95,81),{ft2:null,l2:116,s2:116,k2:206}),1600]],
+ steps:["仰向けでひざを立て、片脚を天井の方へ伸ばす。","床についた足で押して、お尻を持ち上げる。","左右の腰の高さをそろえたまま、2秒止めてゆっくり下ろす。","合図で脚を入れ替える。"],
+ care:["腰を反らせて持ち上げない","もも裏がつりそうなら、両足で行う"]},
+
+/* ---- 持久力・心肺機能 ---- */
+{id:"jj",el:"end",name:"ジャンピングジャック",target:"心肺・ふくらはぎ・肩",p:["cardio","leg","shoulder"],
+ tip:"自分のペースで一定のリズム",
+ say:"ジャンピングジャック。軽く跳びながら、足を横に開いて両腕を頭の上へ上げ、跳びながら閉じて下ろします。着地はつま先からやわらかく。きついときは、跳ばずに一歩ずつ開閉しましょう。",
+ f:[[FR({lift:0}),230],[FR({lift:12,l1:-10,s1:-10,l2:10,s2:10,a1:-90,f1:-95,a2:90,f2:95}),230],[FR({lift:0,l1:-18,s1:-18,l2:18,s2:18,a1:-165,f1:-172,a2:165,f2:172}),230],[FR({lift:12,l1:-10,s1:-10,l2:10,s2:10,a1:-90,f1:-95,a2:90,f2:95}),230]],
+ steps:["足をそろえて立ち、腕は体の横。","軽く跳びながら、足を横に開いて両腕を頭の上へ。","跳びながら足を閉じ、腕を下ろす。","リズムよくくり返す。きつければジャンプせず一歩ずつ開閉。"],
+ care:["着地はつま先からやわらかく","下の階に響く場所では、ジャンプなしで"]},
+{id:"climber",el:"end",name:"マウンテンクライマー",target:"心肺・お腹・体幹",p:["cardio","waist","core"],
+ tip:"1回1秒くらい、ゆっくり交互に",
+ say:"マウンテンクライマー。腕立て伏せのスタートの姿勢から、ひざを片方ずつ胸に引き寄せます。お腹に力を入れて、腰を落とさずリズムよく交互に。きついときはゆっくりで大丈夫です。",
+ f:[[CL({ft1:[12,20],k1:60}),450],[CL(),450],[CL({ft2:[12,20],k2:60}),450],[CL(),450]],
+ steps:["手を肩の真下について、腕立て伏せのスタートの姿勢になる。","片ひざを胸に引き寄せて戻す。","反対のひざも同じように引き寄せる。","お尻を上げすぎず、リズムよく交互にくり返す。"],
+ care:["手首が痛いときは、ゆっくり行う","腰が落ちないようにお腹に力を入れる"]},
+{id:"march",el:"end",name:"足踏み",target:"心肺・脚",p:["cardio","leg"],
+ tip:"1秒に2歩くらい。腕も大きく振る",
+ say:"足踏み。背すじを伸ばして、その場で足踏みをします。ひざを軽く上げ、腕を前後に大きく振ってリズムよく続けます。着地はつま先からやわらかく、前かがみにならないようにしましょう。",
+ f:march(48,-30,true).map(p=>[p,300]),
+ steps:["足を腰幅に開いて、背すじを伸ばして立つ。","ひざを軽く上げて、その場で足踏みする。","腕を前後に大きく振り、1秒に2歩くらいのリズムで続ける。","慣れてきたら、ひざを少し高めに上げる。"],
+ care:["着地はつま先からやわらかく","前かがみにならない"]},
+{id:"kneelift",el:"end",name:"ニーリフト",target:"心肺・お腹・脚の付け根",p:["cardio","waist","pelvis"],
+ tip:"ひざは腰の高さを目指して、左右交互に",
+ say:"ニーリフト。両腕を頭の上に伸ばし、片ひざを腰の高さまで引き上げながら、腕を胸の前へ引き下ろします。左右交互に、リズムよくくり返します。上体が後ろに倒れないようにしましょう。",
+ f:[[S({a1:172,f1:176,a2:168,f2:174}),420],[S({l1:88,s1:2,k1:92,t:178,a1:18,f1:160,a2:14,f2:156}),420],[S({a1:172,f1:176,a2:168,f2:174}),420],[S({l2:88,s2:2,k2:92,t:178,a1:18,f1:160,a2:14,f2:156}),420]],
+ steps:["足を腰幅に開いて立ち、両腕を頭の上へ伸ばす。","片ひざを腰の高さまで引き上げながら、ひじを曲げて腕を胸の前へ引き下ろす。","足を下ろして腕を上に戻し、反対のひざを引き上げる。","左右交互に、リズムよくくり返す。"],
+ care:["上体を後ろに倒さない","ひざが上がらないときは、低めでOK"]},
+{id:"jogdash",el:"end",name:"その場ジョギングダッシュ",target:"心肺・脚・お尻",p:["cardio","leg","glute"],
+ tip:"20秒ジョギング → 10秒ダッシュ をくり返す（合図あり）",
+ cue:{every:30,at:[[20,"ダッシュ！"],[0,"ジョギング"]]},
+ say:"その場ジョギングダッシュ。その場で軽いジョギングを20秒、ももを上げて全力で足を動かすダッシュを10秒、交互にくり返します。腕もしっかり振ります。着地はやわらかく行いましょう。",
+ f:[[S({l1:45,s1:-50,l2:-5,s2:-5,lift:4,a1:-35,f1:45,a2:35,f2:120}),240],[S({l1:10,s1:-10,l2:-10,s2:-95,lift:0,a1:0,f1:85,a2:0,f2:85}),240],[S({l2:45,s2:-50,l1:-5,s1:-5,lift:4,a2:-35,f2:45,a1:35,f1:120}),240],[S({l2:10,s2:-10,l1:-10,s1:-95,lift:0,a1:0,f1:85,a2:0,f2:85}),240]],
+ steps:["背すじを伸ばし、その場で軽くジョギングする。","20秒たったら、10秒間はももを高く上げて、全力で速く足を動かす（ダッシュ）。","また20秒ジョギングに戻り、これをくり返す。切り替えは声で合図します。","腕もひじを曲げてしっかり振る。"],
+ care:["着地はつま先からやわらかく","息が苦しいときはダッシュをゆるめる"]},
+{id:"sidestep",el:"end",name:"サイドステップ",target:"心肺・脚・お尻の横",p:["cardio","leg","glute"],
+ tip:"大きく一歩、腰を少し落として",
+ say:"サイドステップ。片足を横に大きく一歩出し、反対の足を寄せてそろえます。左右交互に、腕も振りながらリズムよくくり返します。すべらない床で、周りに物がないか確かめましょう。",
+ f:[[FR({x:104,a1:-30,f1:-40,a2:30,f2:40}),380],[FR({x:112,l1:-10,s1:-10,l2:10,s2:10,a1:-75,f1:-85,a2:75,f2:85}),380],[FR({x:120,a1:-30,f1:-40,a2:30,f2:40}),380],[FR({x:112,l1:-10,s1:-10,l2:10,s2:10,a1:-75,f1:-85,a2:75,f2:85}),380]],
+ steps:["足をそろえて立ち、ひざを軽くゆるめる。","片足を横に大きく一歩出し、反対の足を寄せてそろえる。","反対側へも同じように一歩出して寄せる。","腕を左右に振りながら、リズムよくくり返す。"],
+ care:["すべらない床で行う","周りに物がないか確認する"]},
+{id:"legcurl",el:"end",name:"レッグカール",target:"心肺・もも裏・背中",p:["cardio","leg","back"],
+ tip:"かかとをお尻に近づけて、左右交互に",
+ say:"レッグカール。片足を横に一歩出し、反対のかかとをお尻に近づけるように後ろへ曲げます。同時に、前に伸ばした腕を胸へ引き寄せます。左右交互に、リズムよくくり返しましょう。",
+ f:[[S({a1:84,f1:86,a2:80,f2:82}),400],[S({l1:-6,s1:-150,k1:-62,t:177,a1:-28,f1:80,a2:-32,f2:76}),420],[S({a1:84,f1:86,a2:80,f2:82}),400],[S({l2:-6,s2:-150,k2:-62,t:177,a1:-28,f1:80,a2:-32,f2:76}),420]],
+ steps:["足を腰幅より広めに開いて立ち、両腕を胸の前へ伸ばす。","体重を片足に移し、反対のかかとをお尻に近づけるように後ろへ曲げる。","同時に、ひじを後ろへ引いて腕を胸に引き寄せる。","足を戻して反対側へ。左右交互にリズムよくくり返す。"],
+ care:["腰を反らせない","かかとはお尻に届かなくてOK"]},
+
+{id:"crossknee",el:"end",name:"クロスひざタッチ",target:"心肺・わき腹・お腹",p:["cardio","waist","core"],
+ tip:"ひじと反対のひざを近づける。左右交互に",
+ say:"クロスひざタッチ。両手を頭の後ろに添え、片ひざを引き上げながら、反対のひじを近づけるように体をひねります。左右交互に、リズムよくくり返します。背中は丸めすぎないようにしましょう。",
+ f:[[S({h1:[-6,-50],h2:[-2,-50]}),450],[S({t:170,hd:172,l1:80,s1:-15,h1:[-6,-48],h2:[30,0]}),450],[S({h1:[-6,-50],h2:[-2,-50]}),450],[S({t:170,hd:172,l2:80,s2:-15,h1:[30,0],h2:[-2,-48]}),450]],
+ steps:["足を腰幅に開いて立ち、両手を頭の後ろに軽く添える。","片ひざを引き上げながら、反対のひじを近づけるように体をひねる。","足を下ろして、反対も同じように。","左右交互に、リズムよくくり返す。"],
+ care:["背中を丸めすぎない","首を手で引っぱらない"]},
+/* ---- 筋力 ---- */
+{id:"kneepush",el:"str",name:"ひざつき腕立て",target:"胸・二の腕・肩",p:["chest","arm","shoulder"],
+ tip:"きつければ浅めでOK",
+ say:"ひざつき腕立て。ひざをついて体をまっすぐにし、手は肩幅より少し広くつきます。ひじを曲げて胸を床に近づけ、押して戻ります。お尻を突き出さず、頭からひざまで一直線を保ちましょう。",
+ f:[[KP(110,115,-39,-120,28,40),2200],[KP(118.5,100,-60,-130,18,31.5),1000],[KP(110,115,-39,-120,28,40),300]],
+ steps:["四つ這いから手を肩幅より少し広く前につき、ひざをついたまま体をまっすぐにする。","ひじを曲げて、胸を床に近づける。","手で床を押して、体を一直線のまま戻す。","自分のペースでくり返す。"],
+ care:["お尻を突き出さない","手首が痛いときは、手の向きを少し外へ"]},
+{id:"palm",el:"str",name:"合掌プレス",zoom:"palm",zoomAt:"ha1",target:"胸・二の腕",p:["chest","arm"],
+ tip:"5秒押して、3秒ゆるめる",
+ say:"合掌プレス。胸の前で手のひらを合わせ、ひじを横に張ります。両手を強く押し合って5秒、ゆるめて3秒をくり返します。息は止めずに、肩をすくめないようにしましょう。",
+ f:[[S({h1:[18,-28],h2:[18,-28]}),2000],[S({t:181,h1:[18,-28],h2:[18,-28]}),2000]],
+ steps:["背すじを伸ばして立つか座り、胸の前で手のひらを合わせる。","ひじを横に張り、両手を思いきり押し合う。","5秒押したら、3秒ゆるめる。","呼吸は止めずに、くり返す。"],
+ care:["息を止めない","肩をすくめない"]},
+{id:"hiplift",el:"str",name:"ヒップリフト",target:"お尻・もも裏・腰",p:["glute","leg","lowback"],
+ tip:"一番上で2秒止める",
+ say:"ヒップリフト。仰向けでひざを立て、かかとで床を押してお尻を持ち上げます。肩からひざまで一直線になったら2秒止め、ゆっくり下ろします。腰は反らせすぎないようにしましょう。",
+ f:[[BR(110,180,-90,-100,90),1600],[BR(108,158,-65.6,-95,81),1200],[BR(108,158,-65.6,-95,81),1600]],
+ steps:["仰向けでひざを立て、足は腰幅。腕は体の横。","かかとで床を押して、お尻を持ち上げる。","肩からひざまで一直線になったら2秒止める。","ゆっくり下ろして、くり返す。"],
+ care:["腰を反らせすぎない","首に体重をかけない"]},
+{id:"bulgarian",el:"str",name:"ブルガリアンスクワット",sw:"side",tool:"椅子（動かない安定したもの）",chair:{x:22,w:46,y:146,back:"l"},target:"お尻・太もも",p:["glute","leg"],
+ tip:"浅めでOK。ゆっくり下りる",
+ say:"ブルガリアンスクワット。椅子に背を向けて片足の甲を座面に乗せ、前の足は大きく一歩前へ出します。前のひざを曲げて腰をまっすぐ沈め、押して戻ります。ひざが内側に入らないようにしましょう。",
+ f:[[LU(102,114,56,144,-100),1500],[LU(97,138,56,144,-100),700],[LU(97,138,56,144,-100),1300]],
+ steps:["椅子に背を向けて立ち、片足の甲を座面に乗せる。","前の足は大きく一歩前へ。上体はまっすぐ。","前のひざを曲げて、腰をまっすぐ下へ沈める。","前の足で床を押して戻る。","合図で脚を入れ替える。"],
+ care:["前のひざが内側に入らないように","ふらつくときは壁に片手をつく"]},
+{id:"clam",el:"str",name:"クラムシェル",sw:"side",view:"お腹側から見た図",target:"お尻の横・骨盤まわり",p:["glute","pelvis"],
+ tip:"開いて1秒止めて、ゆっくり閉じる",
+ say:"クラムシェル。横向きに寝てひざを軽く曲げ、かかとどうしをつけたまま上のひざをゆっくり開きます。1秒止めて、ゆっくり閉じます。体ごと後ろに倒れないようにしましょう。",
+ f:[[{v:"f",x:152,y:156,t:-90,hd:-90,ft1:[58,10],ft2:[58,4],bf1:-1,bf2:-1,a1:-90,f1:-90,h2:[-28,12]},1300],[{v:"f",x:152,y:156,t:-90,hd:-90,ft1:[58,10],ft2:[58,4],bf1:-1,bf2:1,a1:-90,f1:-90,h2:[-28,12]},900],[{v:"f",x:152,y:156,t:-90,hd:-90,ft1:[58,10],ft2:[58,4],bf1:-1,bf2:1,a1:-90,f1:-90,h2:[-28,12]},800]],
+ steps:["横向きに寝て、ひざを軽く曲げる。頭は下の腕に乗せる。","かかとどうしはつけたまま、上のひざをゆっくり開く。","骨盤が後ろへ倒れない範囲で止め、1秒キープ。","ゆっくり閉じて、くり返す。","合図で向きを変える。"],
+ care:["体ごと後ろに倒れない","開く角度は小さくてOK"]},
+{id:"widesquat",el:"str",name:"ワイドスクワット",target:"内もも・お尻・骨盤まわり",p:["leg","glute","pelvis"],
+ tip:"2秒で下りて、2秒で上がる",
+ say:"ワイドスクワット。足を広めに開いて、つま先を斜め外に向けます。背すじを伸ばしたまま腰をまっすぐ落とし、内ももを使って立ち上がります。ひざはつま先と同じ向きにしましょう。",
+ f:[[{v:"f",x:120,y:118,t:180,ft1:[-30,64],ft2:[30,64],bf1:-1,bf2:1,h1:[-3,-24],h2:[3,-24]},2000],[{v:"f",x:120,y:140,t:180,ft1:[-30,42],ft2:[30,42],bf1:-1,bf2:1,h1:[-3,-26],h2:[3,-26]},600],[{v:"f",x:120,y:140,t:180,ft1:[-30,42],ft2:[30,42],bf1:-1,bf2:1,h1:[-3,-26],h2:[3,-26]},1800]],
+ steps:["足を肩幅の1.5倍くらいに開き、つま先を斜め外に向ける。","背すじを伸ばしたまま、腰をまっすぐ下へ落とす。","ひざはつま先と同じ向きへ。","内ももを使って立ち上がる。"],
+ care:["ひざが内側に入らないように","背中を丸めない"]},
+{id:"dip",el:"str",name:"リバースプッシュアップ",tool:"椅子（動かない安定したもの）",target:"二の腕・肩",p:["arm","shoulder"],
+ tip:"ひじは90度まででOK",
+ say:"リバースプッシュアップ。椅子のふちに手をつき、お尻を座面の前に浮かせます。ひじを後ろへ曲げてゆっくり下ろし、押して戻ります。キャスター付きの椅子は使わず、肩が痛むときは浅めにしましょう。",
+ f:[[{x:116,y:128,t:180,hd:180,h1:[-8,10],h2:[-6,10],ft1:[34,54],ft2:[36,54],k1:90,k2:90},2000],[{x:116,y:150,t:178,hd:180,h1:[-8,-12],h2:[-6,-12],ft1:[34,32],ft2:[36,32],k1:90,k2:90},1000],[{x:116,y:128,t:180,hd:180,h1:[-8,10],h2:[-6,10],ft1:[34,54],ft2:[36,54],k1:90,k2:90},300]],chair:{x:58,w:52,y:140,back:"l"},
+ steps:["椅子の前に座面を背にして立ち、手を座面のふちにつく。","足を前に出し、ひざを曲げてお尻を座面の前に浮かせる。","ひじを後ろへ曲げて、お尻をゆっくり下ろす。","手で座面を押して、ひじを伸ばして戻る。"],
+ care:["キャスター付きの椅子は使わない","肩が痛むときは、下ろす深さを浅く"]},
+{id:"backext",el:"str",name:"バックエクステンション",target:"背中・お尻・腰",p:["back","glute","lowback"],
+ tip:"上で2秒キープ",
+ say:"バックエクステンション。うつ伏せで腕を前に伸ばし、目線は床のまま胸と腕をゆっくり浮かせます。上で2秒止めて、ゆっくり下ろします。首を反らさず、腰が痛むときは低めにしましょう。",
+ f:[[SM(90,100,90,-90),1200],[SM(97,104,102,-98),1000],[SM(97,104,102,-98),1300]],
+ steps:["うつ伏せになり、腕は前に伸ばす（手を頭の横に置いてもOK）。","目線は床のまま、胸と腕をゆっくり浮かせる。","上で2秒止めて、ゆっくり下ろす。","余裕があれば脚も一緒に浮かせる。"],
+ care:["顔を上げて首を反らさない","腰に痛みが出たら、浮かせる高さを低く"]},
+{id:"drawin",el:"str",name:"ドローインプランク",zoom:"drawin",zoomAt:"mid",target:"お腹・体幹・腰",p:["waist","core","lowback"],
+ tip:"お腹をへこませたまま、浅い呼吸で",
+ say:"ドローインプランク。ひじとひざをついて、頭からひざまで一直線にします。息を細く吐きながら、おへそを背中に近づけるようにお腹をへこませ、そのままキープします。息は止めないようにしましょう。",
+ f:[[{x:110,lift:0,t:110.5,hd:106,l1:-70.5,s1:-140,k1:-140,l2:-69,s2:-138,k2:-138,h1:[61.5,12],h2:[63.5,12]},2000],[{x:110,lift:0,t:111.5,hd:107,l1:-70.5,s1:-140,k1:-140,l2:-69,s2:-138,k2:-138,h1:[61.5,12],h2:[63.5,12]},2000]],
+ steps:["ひじを肩の真下について、ひざをついたプランクになる。","頭からひざまで一直線にする。","息を細く長く吐きながら、おへそを背中に近づけるようにお腹をへこませる。","へこませたまま、浅い呼吸でキープする。余裕があればひざを浮かせる。"],
+ care:["腰を反らせない","息を止めない"]},
+{id:"pelvic",el:"str",name:"骨盤底筋しめ",zoom:"pelvic",zoomAt:"hip",target:"骨盤底筋・下腹部の奥",p:["pelvis","core"],
+ tip:"5秒しめて、5秒ゆるめる",
+ say:"骨盤底筋しめ。仰向けでひざを立て、おしっこを途中で止めるようなイメージで、体の底を締めて引き上げます。5秒キープして、5秒でゆるめます。息は止めないようにしましょう。",
+ f:[[BR(110,180,-90,-100,90),2500],[BR(110,179.5,-91,-101,90),2500]],
+ steps:["仰向けでひざを立てる（座っていてもOK）。","おしっこを途中で止めるようなイメージで、体の底をキュッと締めて引き上げる。","お尻や太ももには力を入れず、5秒キープ。","5秒かけてゆっくりゆるめ、くり返す。"],
+ care:["息を止めない","お腹やお尻に力を入れすぎない"]},
+{id:"wpull",el:"str",name:"W字エクササイズ",zoom:"scap",zoomAt:"mid",target:"背中の上側・肩甲骨まわり・姿勢",p:["back","shoulder"],
+ tip:"Wの形で、肩甲骨を2秒寄せる",
+ say:"W字エクササイズ。両腕をバンザイしてYの字にし、ひじを曲げながら脇腹の方へ引き下ろして、Wの形を作ります。肩甲骨を真ん中に寄せて2秒止めます。首はすくめないようにしましょう。",
+ f:[[FR({a1:-155,f1:-165,a2:155,f2:165}),1400],[FR({a1:-52,f1:-150,a2:52,f2:150}),900],[FR({a1:-52,f1:-150,a2:52,f2:150}),1600]],
+ steps:["足を腰幅に開いて立つか座り、両腕をバンザイしてYの字にする。","ひじを曲げながら脇腹の方へ引き下ろし、腕でWの形を作る。","肩甲骨を背中の真ん中にギュッと寄せて、2秒止める。","ゆっくりYの字に戻して、くり返す。"],
+ care:["首をすくめない","腰を反らせない"]},
+{id:"neckiso",el:"str",name:"首のアイソメトリック",target:"首・首の後ろ",p:["neck"],
+ tip:"前・後ろ・左・右を順番に（時間を4つに分けて）",
+ say:"首のアイソメトリック。額に手のひらを当て、頭は前へ、手は押し返して力を入れ合います。頭は動かさず5秒押します。後ろ、左右でも行います。最初は軽い力から始めましょう。",
+ f:[[S({h1:[12,-58],bh1:1}),3600],[S({h1:[-12,-57],bh1:-1}),3600],[S({h1:[1,-70],bh1:1}),3600]],
+ steps:["背すじを伸ばして立つか座る。","額に手のひらを当て、頭は前へ、手は押し返すように力を入れ合う。頭は動かさない。","5秒押して力を抜く。これを後頭部・右の側頭部・左の側頭部でも行う。","時間を4つに分けて向きを変え、ひと回りする。"],
+ care:["最初は軽い力から","痛みやめまいが出たらすぐやめる"]},
+{id:"wallpush",el:"str",name:"壁腕立て",wall:172,target:"胸・デコルテ・二の腕",p:["chest","arm"],
+ tip:"ゆっくり2秒で近づき、押して戻る",
+ say:"壁腕立て。壁から一歩離れて立ち、肩の高さで手を壁につきます。体をまっすぐにしたまま、ひじを曲げて胸を壁に近づけ、押して戻ります。腰を反らせないようにしましょう。",
+ f:[[W(112,116.2,160,-20),2000],[W(123,121.4,150,-30),1000],[W(112,116.2,160,-20),400]],
+ steps:["壁から一歩半ほど離れて立ち、肩の高さ・肩幅より少し広めに手を壁につく。","頭からかかとまで一直線にする。","ひじを曲げて、胸を壁にゆっくり近づける。","手で壁を押して戻る。"],
+ care:["腰を反らせない","肩をすくめない"]},
+{id:"inclinepush",el:"str",name:"椅子腕立て",tool:"椅子（動かない安定したもの）",chair:{x:152,w:46,y:146,back:"r"},target:"胸・デコルテ・二の腕・肩",p:["chest","arm","shoulder"],
+ tip:"ひざつき腕立てより少し楽。体はまっすぐ",
+ say:"椅子腕立て。椅子の座面のふちに手をつき、足を後ろに伸ばして体をまっすぐにします。ひじを曲げて胸を座面に近づけ、押して戻ります。キャスター付きの椅子は使わないようにしましょう。",
+ f:[[{x:98,y:145,t:124,hd:120,l1:-56,s1:-56,k1:30,l2:-56,s2:-56,k2:30,h1:[62,1],h2:[64,1]},1600],[{x:102,y:151,t:117,hd:112,l1:-63,s1:-63,k1:24,l2:-63,s2:-63,k2:24,h1:[58,-5],h2:[60,-5]},1000],[{x:98,y:145,t:124,hd:120,l1:-56,s1:-56,k1:30,l2:-56,s2:-56,k2:30,h1:[62,1],h2:[64,1]},400]],
+ steps:["動かない椅子の座面のふちに、肩幅より少し広く手をつく。","足を後ろに伸ばし、頭からかかとまで一直線にする。","ひじを曲げて、胸を座面に近づける。","手で座面を押して、体を一直線のまま戻る。"],
+ care:["キャスター付きの椅子は使わない","お尻を突き出さない"]},
+{id:"elbowclose",el:"str",name:"エルボークローズ",target:"胸・デコルテ・二の腕",p:["chest","arm"],
+ tip:"ひじを寄せて2秒、ゆっくり開く",
+ say:"エルボークローズ。ひじを肩の高さで90度に曲げ、手を上に向けます。胸の力でひじを顔の前へ寄せ、2秒止めて、ゆっくり開きます。肩をすくめないようにしましょう。",
+ f:[[FR({a1:-92,f1:-178,a2:92,f2:178}),1400],[FR({a1:-28,f1:-176,a2:28,f2:176}),900],[FR({a1:-24,f1:-176,a2:24,f2:176}),1500]],
+ steps:["足を腰幅に開いて立つか座る。","ひじを肩の高さで90度に曲げ、手を上に向ける（バンザイの形を低くしたような形）。","胸の力で、ひじと前腕を顔の前へ寄せて2秒止める。","ゆっくり元の位置へ開き、くり返す。"],
+ care:["肩をすくめない","腰を反らせない"]},
+{id:"sideplank",el:"str",name:"サイドプランク",sw:"side",target:"わき腹・くびれ・体幹",p:["waist","core"],
+ tip:"ひざをついてもOK。体は一直線",
+ say:"サイドプランク。横向きになり、ひじを肩の真下について、お尻を持ち上げます。頭から足まで一直線にしてキープします。きついときはひざをついて行い、腰が落ちないようにしましょう。",
+ f:[[{v:"f",x:110,lift:0,t:106,hd:104,l1:-74,s1:-74,l2:-74,s2:-74,a1:190,f1:190,h2:[47,27.5]},2000],[{v:"f",x:110,lift:0,t:107,hd:105,l1:-74,s1:-74,l2:-74,s2:-74,a1:192,f1:192,h2:[47,27]},2000]],
+ steps:["横向きに寝て、下のひじを肩の真下につく。","足をそろえて伸ばす（きついときは、ひざを曲げてひざをつく）。","お尻を持ち上げ、頭から足まで一直線にしてキープする。","合図で向きを変える。"],
+ care:["腰を落とさない","肩に痛みがあれば中止する"]}
+];
+
+const EXM=Object.fromEntries(EX.map(e=>[e.id,e]));
+const REST_FIG={id:"_rest",el:"flex",col:"var(--rest)",name:"休憩",
+  f:[[S({a1:-4,f1:0,a2:4,f2:6}),2200],[S({t:183,hd:190,a1:150,f1:160,a2:154,f2:164}),900],[S({t:183,hd:190,a1:150,f1:160,a2:154,f2:164}),2600],[S({t:172,hd:160,a1:8,f1:4,a2:12,f2:8,l1:4,s1:-3,l2:4,s2:-3}),1400]]};
+
+/* ========== メニューの組み立て（1種類だけ） ========== */
+/* レベルごとの構成（チャレンジは各要素2種目ずつ） */
+const LVS={
+  light:{n:"軽め",note:"まずは毎日つづけたい日に",plan:[["flex",60],["bal",30],["end",30],["str",30]]},
+  normal:{n:"普通",note:"いつものペースで",plan:[["flex",100],["bal",60],["end",60],["str",60]]},
+  challenge:{n:"チャレンジ",note:"しっかり動きたい日に",plan:[["flex",100],["flex",100],["bal",60],["bal",60],["end",60],["end",60],["str",60],["str",60]]}
+};
+const PREP=30, REST=30, BR_N=3;
+const BR_C="var(--bal)", BR_PH=[["吸う",3,"吸って"],["止める",2,"止めて"],["吐く",4,"吐いて"],["止める",3,"止めて"]], BR_CYC=12;
+const totalOf=k=>LVS[k].plan.reduce((s,b)=>s+PREP+b[1],0)+REST+BR_CYC*BR_N;
+
+/* ========== メッセージ（2テーマを交互に、順番に表示） ========== */
+const MSG={
+  A:{theme:"自己受容と自己愛",c:"var(--flex)",list:[
+    ["今日の体を、そのまま受けとる","硬いところも、ぐらつくところも、ぜんぶ今日のあなたの体です。比べる相手は昨日の自分ですらなくていい。ちゃんと動かした、その事実だけを持ち帰ってください。"],
+    ["できた分が、あなたの分","予定どおりにいかなかった動きがあっても大丈夫。体に注意を向けたこの数分間は、自分を大切に扱った時間そのものです。"],
+    ["自分に、いちばんやさしい声で","終わった今、心の中で自分に「おつかれさま」と言ってみてください。大切な人にかけるのと同じ、やさしいトーンで。"],
+    ["満ちているから、あふれる","自分を後回しにしない時間が、心と体のエネルギーの貯金になります。今日のあなたは、その貯金をまた一つ増やしました。"],
+    ["硬さは、伸びしろ","体が硬いのは、これから変わっていける余白が大きいということ。今の自分を責めずに、ここからの変化を楽しみにしていてください。"],
+    ["見た目より先に、ねぎらいを","鏡に映る自分のことは、少しあとでいい。まずは今日ここまで体を動かした自分を、ちゃんとねぎらってあげてください。"],
+    ["波がある日も、わたしの体","よく動ける日も、重たい日もあります。調子の波を責めずに「今日はこういう日」と受けとれたら、それで十分です。"],
+    ["整えることは、甘やかしじゃない","自分の体に手をかける時間は、自分に払う敬意です。忙しい日ほど、この数分を自分に贈ってあげてください。"],
+    ["比べるなら、少し前の自分と","誰かと比べる必要はありません。ひと月前の自分と比べて、ほんの小さな変化に気づける目を、ゆっくり育てていきましょう。"],
+    ["休むことも、前に進むこと","力を抜けた自分も、ちゃんと前に進んでいます。がんばることと休むこと、どちらも大切にできるあなたでいてください。"]]},
+  B:{theme:"健全な境界線と慈愛",c:"var(--bal)",list:[
+    ["ここまでが自分、ここからが相手","ストレッチで「痛気持ちいい」の手前で止めたように、人との関わりにも心地よい限界があります。線を引くことは、相手を大切にし続けるための準備です。"],
+    ["満たしてから、注ぐ","自分のコップが空のままでは、誰かに注ぐことはできません。体を整えた今日の時間は、まわりにやさしくするための燃料になります。"],
+    ["相手の荷物は、相手のもの","力になりたい気持ちと、相手の課題を代わりに背負うことは別のことです。寄り添いながら、相手の力を信じて任せる。それも深い思いやりです。"],
+    ["「できない」は、関係を守る言葉","できないことをできないと伝えるのは、冷たさではなく誠実さです。無理をしないあなたのほうが、長く誰かのそばにいられます。"],
+    ["自分にやさしい人は、人にもやさしい","ぐらついても自分を責めずに立て直した、今日のその感覚。それをそのまま、まわりの人にも向けてみてください。"],
+    ["軸があるから、しなやかに寄り添える","体に軸があると、ぐらついても戻ってこられます。心も同じで、自分の芯があるから、相手にやさしく合わせられます。"],
+    ["「いいよ」も「いやだ」も、本音でいい","断る自由があるから、引き受ける言葉が誠実になります。どちらを選んでも、あなたの本音は大切にされていいものです。"],
+    ["相手の機嫌は、相手のもの","気にかけることと、背負うことは別のことです。相手を思いやりながらも、相手の感情まで自分のものにしなくて大丈夫です。"],
+    ["境界線は、壁じゃなくて扉","線を引くのは、人を遠ざけるためではありません。お互いが心地よく行き来できるように、扉の開け方を自分で決めることです。"],
+    ["自分を大切にする姿は、まわりへの許可になる","あなたが休んだり断ったりすると、まわりの人も同じようにしていいと思えます。自分を大切にすることは、人を大切にすることにつながっています。"]]}
+};
+/* n回目（0始まり）のメッセージ：自己受容1 → 境界線1 → 自己受容2 → 境界線2 … 20個で一巡 */
+const msgAt=n=>{ const g=n%2===0?"A":"B", i=Math.floor(n/2)%10; return {g,i}; };
+
+/* ========== 便利関数 ========== */
+const app=document.getElementById("app"), ov=document.getElementById("ov");
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const mmss=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+":"+String(s%60).padStart(2,"0");};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const secText=s=>s>=60?(s%60?`${Math.floor(s/60)}分${s%60}秒`:`${s/60}分`):`${s}秒`;
+
+/* ========== 記録の保存 ==========
+   アカウントに結びついた自分だけの保存場所に保存し、ブラウザにも控えを置く。 */
+const SKEYS={log:[],last:[],parts:{},focus:null,msgn:0,lv:"normal"};
+const MEM={};
+for(const k in SKEYS){ try{ const v=localStorage.getItem("bitore-"+k); MEM[k]=v!=null?JSON.parse(v):structuredClone(SKEYS[k]); }catch(e){ MEM[k]=structuredClone(SKEYS[k]); } }
+let cloudDoc=null, cloudBusy=false, cloudDirty=false, cloudState="この端末に保存しています";
+function setCloud(st){ cloudState=st; const n=document.getElementById("cloudst"); if(n) n.textContent="記録の保存："+st; }
+function memGet(k){ return structuredClone(MEM[k]); }
+function memSet(k,v){ MEM[k]=structuredClone(v); try{ localStorage.setItem("bitore-"+k,JSON.stringify(v)); }catch(e){} cloudSave(); }
+async function cloudSave(){
+  if(!cloudDoc){ return; } if(cloudBusy){ cloudDirty=true; return; }
+  cloudBusy=true;
+  try{ await cloudDoc.set({v:1,updated:new Date().toISOString(),...MEM}); setCloud("アカウントに保存済み"); }catch(e){ setCloud("アカウントに保存できませんでした（端末内には保存済み）"); }
+  cloudBusy=false; if(cloudDirty){ cloudDirty=false; cloudSave(); }
+}
+setCloud("この端末に保存しています");
+const logs=()=>memGet("log")||[];
+
+/* ========== アニメーション全体ループ ========== */
+let figs=[], last=performance.now(), paused=false;
+function loop(now){
+  const dt=Math.min(now-last,1000); last=now;
+  if(!(view==="run"&&paused)){ figs.forEach(f=>{ if(f.anim&&f.svg.isConnected){ f.ms+=dt; f.draw(); } }); }
+  requestAnimationFrame(loop);
+}
+let lastTick=performance.now();
+setInterval(()=>{ const n=performance.now(), dt=Math.min(n-lastTick,5000); lastTick=n; if(view==="run") tickRun(dt); },100);
+function mountFig(el,ex,opt){ const f=new Fig(ex,opt); if(!opt?.keep) el.innerHTML=""; el.insertBefore(f.svg,el.firstChild); if(opt?.anim!==false) figs.push(f); return f; }
+function clearFigs(){ figs=[]; }
+
+/* ========== 音 ========== */
+let actx=null, soundOn=true, master=null, keepEl=null, streamEl=null, audioRoute="direct";
+const IS_IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+/* 鳴らし方：A＝そのまま鳴らす／B＝動画と同じ経路で鳴らす（iPhone向け）／C＝音を音声ファイルにしてから再生する（いちばん鳴りやすい、初期設定） */
+let audioMode=(()=>{ try{ return localStorage.getItem("bitore-amode")||"C"; }catch(e){ return "C"; } })();
+let preferStream=audioMode==="B";
+const AMODE_N={A:"方法A",B:"方法B",C:"方法C（おすすめ）"};
+
+/* ===== 方法C：音を音声ファイル（WAV）にしてから、普通の音声として再生する ===== */
+const FA={ready:false,sfx:{},idx:{},bgm:null,err:"",ok:false};
+function wavURL(f,sr){ const n=f.length, b=new ArrayBuffer(44+n*2), v=new DataView(b); const w=(o,t)=>{ for(let i=0;i<t.length;i++) v.setUint8(o+i,t.charCodeAt(i)); };
+  w(0,"RIFF"); v.setUint32(4,36+n*2,true); w(8,"WAVE"); w(12,"fmt "); v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,1,true); v.setUint32(24,sr,true); v.setUint32(28,sr*2,true); v.setUint16(32,2,true); v.setUint16(34,16,true); w(36,"data"); v.setUint32(40,n*2,true);
+  for(let i=0;i<n;i++){ const s=Math.max(-1,Math.min(1,f[i])); v.setInt16(44+i*2,s*32767,true); }
+  return URL.createObjectURL(new Blob([b],{type:"audio/wav"})); }
+function toneWav(freq,dur,vol){ const sr=22050, n=Math.floor(sr*(dur+0.05)), f=new Float32Array(n);
+  for(let i=0;i<n;i++){ const t=i/sr, ph=(t*freq)%1, tri=4*Math.abs(ph-0.5)-1;
+    const env=t<0.01?t/0.01:t<dur*0.6?1:Math.max(0,Math.exp(Math.log(1e-4)*(t-dur*0.6)/(dur*0.4))); f[i]=tri*vol*env; }
+  return wavURL(f,sr); }
+function countdownWav(){ const sr=22050, n=Math.floor(sr*3.8), f=new Float32Array(n);
+  const tone=(t0,freq,dur,vol)=>{ const i0=Math.floor(t0*sr), m=Math.floor(sr*(dur+0.05));
+    for(let j=0;j<m&&i0+j<n;j++){ const t=j/sr, ph=(t*freq)%1, tri=4*Math.abs(ph-0.5)-1;
+      const env=t<0.01?t/0.01:t<dur*0.6?1:Math.max(0,Math.exp(Math.log(1e-4)*(t-dur*0.6)/(dur*0.4))); f[i0+j]+=tri*vol*env; } };
+  tone(0.02,880,0.16,0.55); tone(1.02,880,0.16,0.55); tone(2.02,880,0.16,0.55); tone(3.0,1320,0.7,0.6);
+  return wavURL(f,sr); }
+function bgmWav(){ /* 48秒でぴったりつながる、クリスタルボウル風のループ */
+  const sr=22050, Ls=48, N=sr*Ls, b=new Float32Array(N), TP=2*Math.PI;
+  [[256.87,.07,.04,0],[257.27,.05,.03,1],[384.87,.035,.05,2],[513.74,.02,.06,3]].forEach(([f,a,lf,ph])=>{
+    f=Math.round(f*Ls)/Ls; lf=Math.max(1,Math.round(lf*Ls))/Ls;
+    for(let i=0;i<N;i++){ const t=i/sr; b[i]+=a*(0.6+0.4*Math.sin(TP*lf*t+ph))*Math.sin(TP*f*t); } });
+  const notes=[[0,513.74,1],[3,384.87,0],[8,647.27,0],[12,432,0],[16,769.74,1],[20,576.65,0],[25,384.87,0],[29,864,0],[32,513.74,1],[36,647.27,0],[40,432,0],[44,576.65,0]];
+  notes.forEach(([t0,f,struck])=>{
+    const att=struck?0.02:3, hold=struck?0:3, dec=struck?14:11, pk=struck?0.16:0.12, len=Math.floor(sr*(att+hold+dec)), i0=Math.floor(t0*sr);
+    [[1,1],[1.0016,0.7],[2,0.22],[3.01,0.08]].forEach(([r,a])=>{ const fr=f*r;
+      for(let j=0;j<len;j++){ const t=j/sr; let g=t<att?t/att:t<att+hold?1:Math.exp(Math.log(1e-4)*(t-att-hold)/dec);
+        b[(i0+j)%N]+=pk*a*g*Math.sin(TP*fr*t); } }); });
+  let m=0; for(let i=0;i<N;i++) m=Math.max(m,Math.abs(b[i])); const k=0.2/m; for(let i=0;i<N;i++) b[i]*=k;
+  return wavURL(b,sr); }
+/* 音声ファイルは、ページを開いたときに先に作っておく（押したときに待たせないため） */
+let FAU=null;
+function prepFileAudio(){ if(!FAU) FAU={pi:toneWav(880,0.16,0.55),pon:toneWav(1320,0.7,0.6),cue:toneWav(1100,0.25,0.5),cd:countdownWav(),bgm:bgmWav()}; return FAU; }
+setTimeout(()=>{ try{ prepFileAudio(); }catch(e){} },400);
+function initFileAudio(){
+  if(!FA.ready){
+    const mk=(url,n)=>Array.from({length:n},()=>{ const a=new Audio(url); a.preload="auto"; a.setAttribute("playsinline",""); return a; });
+    const U=prepFileAudio();
+    FA.sfx.pi=mk(U.pi,3); FA.sfx.pon=mk(U.pon,2); FA.sfx.cue=mk(U.cue,2); FA.sfx.cd=mk(U.cd,2);
+    FA.bgm=new Audio(U.bgm); FA.bgm.loop=true;
+    FA.bgm.addEventListener("pause",()=>setTimeout(bgmKeep,250)); FA.bgm.preload="auto"; FA.bgm.setAttribute("playsinline","");
+    FA.ready=true;
+  }
+  /* 押した瞬間に一度だけ無音で再生して、あとから鳴らせるようにする */
+  Object.values(FA.sfx).flat().forEach(a=>{ if(a._unlocked) return; try{ a.muted=true; const pr=a.play();
+    if(pr&&pr.then) pr.then(()=>{ a.pause(); a.currentTime=0; a.muted=false; a._unlocked=true; FA.ok=true; }).catch(e=>{ a.muted=false; FA.err=e&&e.name||"error"; });
+    else { a.pause(); a.muted=false; a._unlocked=true; } }catch(e){ FA.err=e.name||"error"; } });
+}
+/* BGMを鳴らしたいのに止まっていたら（読み上げや画面の切り替えで止められたとき）、再生し直す */
+function bgmWanted(){ return BGM.file&&bgmOn&&!(view==="run"&&paused); }
+function speechBusy(){ if(performance.now()<speechBusyUntil) return true; try{ return speechSynthesis.speaking||speechSynthesis.pending; }catch(e){ return false; } }
+let sfxBusyUntil=0;
+function countdown(){ playSfx("cd"); sfxBusyUntil=performance.now()+4200; setTimeout(bgmKeep,4300); }
+function bgmKeep(){ if(!bgmWanted()||!FA.bgm||!FA.bgm.paused||speechBusy()||performance.now()<sfxBusyUntil) return; try{ const pr=FA.bgm.play(); if(pr&&pr.catch) pr.catch(()=>{}); }catch(e){} }
+setInterval(bgmKeep,800);
+function playSfx(k){ if(!FA.ready) return; const pool=FA.sfx[k]; FA.idx[k]=((FA.idx[k]||0)+1)%pool.length; const a=pool[FA.idx[k]];
+  try{ a.muted=false; a.currentTime=0; const pr=a.play(); if(pr&&pr.then) pr.then(()=>{ FA.ok=true; }).catch(e=>{ FA.err=e&&e.name||"error"; }); }catch(e){ FA.err=e.name||"error"; } }
+function setRoute(stream){
+  if(!actx||!master) return;
+  try{ master.disconnect(); }catch(e){}
+  if(stream&&actx.createMediaStreamDestination){
+    try{
+      if(!streamEl){ const dest=actx.createMediaStreamDestination(); streamEl=new Audio(); streamEl.setAttribute("playsinline",""); streamEl.srcObject=dest.stream; streamEl._dest=dest; }
+      master.connect(streamEl._dest); audioRoute="stream";
+      const pr=streamEl.play(); if(pr&&pr.catch) pr.catch(()=>{ setRoute(false); });
+      return;
+    }catch(e){}
+  }
+  try{ if(streamEl) streamEl.pause(); }catch(e){}
+  master.connect(actx.destination); audioRoute="direct";
+}
+/* 無音のWAV（iPhoneで「再生中」扱いにして、マナーモードでも効果音とBGMを鳴らすため） */
+function silentWav(){ const n=8000, b=new ArrayBuffer(44+n*2), v=new DataView(b); const w=(o,t)=>{ for(let i=0;i<t.length;i++) v.setUint8(o+i,t.charCodeAt(i)); };
+  w(0,"RIFF"); v.setUint32(4,36+n*2,true); w(8,"WAVE"); w(12,"fmt "); v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,1,true); v.setUint32(24,8000,true); v.setUint32(28,16000,true); v.setUint16(32,2,true); v.setUint16(34,16,true); w(36,"data"); v.setUint32(40,n*2,true);
+  return URL.createObjectURL(new Blob([b],{type:"audio/wav"})); }
+function initAudio(){
+  if(audioMode==="C"){ initFileAudio(); return; }
+  try{ if(navigator.audioSession) navigator.audioSession.type="playback"; }catch(e){}
+  try{ if(!actx){ actx=new (window.AudioContext||window.webkitAudioContext)();
+      master=actx.createDynamicsCompressor(); master.threshold.value=-18; master.ratio.value=4; setRoute(preferStream); }
+    if(actx.state!=="running") actx.resume();
+    if(audioRoute==="stream"&&streamEl){ const pr=streamEl.play(); if(pr&&pr.catch) pr.catch(()=>{}); } }catch(e){}
+  try{ if(!keepEl){ keepEl=new Audio(silentWav()); keepEl.loop=true; keepEl.volume=0.01; keepEl.setAttribute("playsinline",""); }
+    const pr=keepEl.play(); if(pr&&pr.catch) pr.catch(()=>{}); }catch(e){}
+}
+function wakeAudio(){ try{ if(actx&&actx.state!=="running") actx.resume(); }catch(e){} }
+document.addEventListener("visibilitychange",()=>{ if(!document.hidden){ wakeAudio(); if(view==="run"){ [keepEl,audioRoute==="stream"?streamEl:null].forEach(a=>{ if(a){ const pr=a.play(); if(pr&&pr.catch) pr.catch(()=>{}); } }); } } });
+document.addEventListener("pointerdown",wakeAudio,{passive:true});
+function beep(freq=880,dur=0.15,vol=0.5){
+  if(!actx) return; wakeAudio();
+  try{ const t=actx.currentTime+0.02, o=actx.createOscillator(), g=actx.createGain(); o.type="triangle"; o.frequency.value=freq;
+    g.gain.setValueAtTime(0.0001,t); g.gain.linearRampToValueAtTime(vol,t+0.01); g.gain.setValueAtTime(vol,t+dur*0.6); g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
+    o.connect(g); g.connect(master||actx.destination); o.start(t); o.stop(t+dur+0.05); }catch(e){} }
+/* ピッ（残り3・2・1秒）→ ポーン（切り替えの瞬間） */
+const pi=()=>audioMode==="C"?playSfx("pi"):beep(880,0.16,0.55), pon=()=>audioMode==="C"?playSfx("pon"):beep(1320,0.7,0.6), cueBeep=()=>audioMode==="C"?playSfx("cue"):beep(1100,0.25,0.5);
+
+/* ========== 音声 ========== */
+const SAY_FROM=25, SAY_TO=6.3;
+let jaVoice=null, speakingNow=false, speakGen=0, speechBusyUntil=0;
+function pickVoice(){ try{ const vs=speechSynthesis.getVoices(); jaVoice=vs.find(v=>/^ja/i.test(v.lang))||null; }catch(e){} }
+try{ pickVoice(); speechSynthesis.onvoiceschanged=pickVoice; }catch(e){}
+function speak(text){
+  const gen=++speakGen; let busy=false;
+  try{ busy=speechSynthesis.speaking||speechSynthesis.pending; if(busy) speechSynthesis.cancel(); }catch(e){}
+  speakingNow=false; bgmUpdate(); if(!soundOn) return;
+  speechBusyUntil=performance.now()+40000;
+  /* 文ごとに分けて順番に読む（長い1文だと途中で止まるブラウザがある） */
+  const parts=text.split(/(?<=[。！？])/).map(x=>x.trim()).filter(Boolean);
+  const go=()=>{ if(gen!==speakGen) return;
+    try{ if(speechSynthesis.paused) speechSynthesis.resume();
+      parts.forEach((t,i)=>{ const u=new SpeechSynthesisUtterance(t); u.lang="ja-JP"; u.rate=1.05; u.volume=1; if(jaVoice) u.voice=jaVoice;
+        if(i===0) u.onstart=()=>{ if(gen===speakGen){ speakingNow=true; bgmUpdate(); } };
+        if(i===parts.length-1) u.onend=u.onerror=()=>{ if(gen===speakGen){ speakingNow=false; speechBusyUntil=0; bgmUpdate(); setTimeout(bgmKeep,150); } };
+        speechSynthesis.speak(u); }); }catch(e){} };
+  busy?setTimeout(go,80):go();
+}
+function stopSpeak(){ speakGen++; try{ speechSynthesis.cancel(); }catch(e){} speakingNow=false; speechBusyUntil=0; bgmUpdate(); setTimeout(bgmKeep,150); }
+function unlockSpeech(){ try{ const u=new SpeechSynthesisUtterance(" "); u.volume=0; speechSynthesis.speak(u); }catch(e){} }
+
+/* ========== BGM：432Hzのクリスタルボウルの癒し音 ==========
+   432Hz基準のドレミ（C・D・E・G・A）に合わせたボウルを、ゆっくりふくらむ「すり鳴らし」と、
+   ときどきの「打ち鳴らし」で重ねる。わずかにずらした2つの音のうなりで、ボウル特有の揺らぎを出す。
+   下には小さな持続音（C）を敷く。スマホのスピーカーでも聞こえるよう、256Hz以上の高さにしている。 */
+let bgmOn=true;
+const BGM={out:null,nodes:[],iv:null,vol:0.3};
+const BOWL=[256.87,384.87,432,513.74,576.65,647.27,769.74,864];
+function bowlNote(f,struck){
+  if(!BGM.out||!actx||actx.state!=="running") return;
+  const s=actx.currentTime+0.05, att=struck?0.02:2.5+Math.random()*2, hold=struck?0:3+Math.random()*3, dec=struck?14:9+Math.random()*6, pk=struck?0.16:0.12;
+  [[1,1],[1.0016,0.7],[2.0,0.22],[3.01,0.08]].forEach(([r,a])=>{
+    const o=actx.createOscillator(), g=actx.createGain(); o.type="sine"; o.frequency.value=f*r;
+    g.gain.setValueAtTime(0.0001,s); g.gain.linearRampToValueAtTime(pk*a,s+att); g.gain.setValueAtTime(pk*a,s+att+hold); g.gain.exponentialRampToValueAtTime(0.0001,s+att+hold+dec);
+    o.connect(g); g.connect(BGM.out); o.start(s); o.stop(s+att+hold+dec+0.2);
+  });
+}
+function bgmStart(){ bgmStop();
+  if(audioMode==="C"){ if(!FA.ready) return; BGM.file=true; const a=FA.bgm; try{ a.volume=1; a.currentTime=0; const pr=a.play(); if(pr&&pr.then) pr.then(()=>{ FA.ok=true; }).catch(e=>{ FA.err=e&&e.name||"error"; }); }catch(e){} bgmUpdate(); return; }
+  if(!actx) return;
+  try{
+    const out=actx.createGain(); out.gain.value=0.0001;
+    const lp=actx.createBiquadFilter(); lp.type="lowpass"; lp.frequency.value=2400; lp.Q.value=0.3;
+    out.connect(lp); lp.connect(master||actx.destination); BGM.out=out; BGM.nodes=[lp];
+    /* 低い持続音（C 128.43Hz）を、ごく小さく、ゆっくり揺らす */
+    const t=actx.currentTime;
+    [[256.87,.07,.04],[257.27,.05,.03],[384.87,.035,.05],[513.74,.02,.06]].forEach(([f,a,lf],i)=>{
+      const o=actx.createOscillator(); o.type="sine"; o.frequency.value=f;
+      const g=actx.createGain(); g.gain.value=a*0.6;
+      const l=actx.createOscillator(); l.frequency.value=lf; const ld=actx.createGain(); ld.gain.value=a*0.4;
+      l.connect(ld); ld.connect(g.gain); o.connect(g); g.connect(out); o.start(t); l.start(t+i);
+      BGM.nodes.push(o,l,g,ld);
+    });
+    bowlNote(513.74,true); setTimeout(()=>bowlNote(384.87,false),2500);
+    BGM.iv=setInterval(()=>{ const r=Math.random(); if(r<0.7) bowlNote(pick(BOWL),r<0.2); },4500);
+    bgmUpdate();
+  }catch(e){}
+}
+function bgmLevel(v){ if(!BGM.out||!actx) return; const g=BGM.out.gain, n=actx.currentTime;
+  g.cancelScheduledValues(n); g.setValueAtTime(Math.max(g.value,0.0001),n); g.linearRampToValueAtTime(Math.max(v,0.0001),n+1.2); }
+function bgmUpdate(){
+  if(BGM.file&&FA.bgm){ const on=bgmOn&&!(view==="run"&&paused); try{ if(on){ FA.bgm.volume=1; if(FA.bgm.paused){ const pr=FA.bgm.play(); if(pr&&pr.catch) pr.catch(()=>{}); } } else FA.bgm.pause(); }catch(e){} return; }
+  if(!BGM.out) return; bgmLevel(bgmOn&&!(view==="run"&&paused)?BGM.vol:0); }
+function bgmStop(){ if(BGM.iv) clearInterval(BGM.iv); BGM.iv=null;
+  if(BGM.file){ BGM.file=false; try{ FA.bgm.pause(); }catch(e){} }
+  if(BGM.out&&actx){ const ns=BGM.nodes, o=BGM.out; bgmLevel(0);
+    setTimeout(()=>{ ns.forEach(n=>{ try{ n.stop&&n.stop(); }catch(e){} try{ n.disconnect(); }catch(e){} }); try{ o.disconnect(); }catch(e){} },1600); }
+  BGM.out=null; BGM.nodes=[]; }
+
+let wake=null;
+async function keepAwake(on){ try{ if(on&&navigator.wakeLock&&!wake){ wake=await navigator.wakeLock.request("screen"); } if(!on&&wake){ await wake.release(); wake=null; } }catch(e){ wake=null; } }
+
+/* ========== 状態 ========== */
+let view="home", cur={lv:"normal",menu:null,steps:null,i:0,el:0};
+const EI=el=>EL[el]||{n:"深呼吸",c:BR_C};
+
+/* ===== 部位ポイントと見直し（5回ごと） =====
+   1回終えるごとに、その日の4種目が鍛える部位へ1ポイントずつ。
+   5回目・10回目…で、ポイントが少ない部位を3つ「重点部位」にして、次の5回はその部位に効く種目を優先する。 */
+const PARTS=[["neck","首"],["shoulder","肩・肩甲骨"],["chest","胸・デコルテ"],["back","背中"],["arm","二の腕"],["waist","お腹・くびれ"],
+  ["core","体幹"],["lowback","腰"],["pelvis","骨盤まわり"],["glute","お尻"],["leg","太もも・脚"],["cardio","心肺・巡り"]];
+const PN=Object.fromEntries(PARTS);
+const CYCLE=5, WEAK_N=3;
+const partPts=()=>memGet("parts")||{};
+function activeFocus(){ const f=memGet("focus"), n=logs().length; return f&&n>=f.at&&n<f.at+CYCLE?f:null; }
+function computeFocus(n){
+  const pts=partPts();
+  const ranked=PARTS.map(([id])=>id).filter(id=>id!=="cardio").sort((a,b)=>(pts[a]||0)-(pts[b]||0)||Math.random()-0.5);
+  return {at:n, weak:ranked.slice(0,WEAK_N)};
+}
+const weakHits=(e,f)=>f?e.p.filter(p=>f.weak.includes(p)).length:0;
+function choose(el,exclude){
+  const prev=new Set(memGet("last")||[]), f=activeFocus();
+  const cand=EX.filter(e=>e.el===el&&!exclude.includes(e.id));
+  const sc=e=>weakHits(e,f)*2-(prev.has(e.id)?5:0)+Math.random()*1.5;
+  return cand.map(e=>[e,sc(e)]).sort((a,b)=>b[1]-a[1])[0][0].id;
+}
+function buildMenu(){ const m=[]; LVS[cur.lv].plan.forEach(([el,dur])=>m.push({el,dur,id:choose(el,m.map(b=>b.id))})); return m; }
+function buildSteps(){
+  const st=[];
+  cur.menu.forEach(b=>{ st.push({type:"prep",dur:PREP,next:b.id,el:b.el}); st.push({type:"ex",ex:b.id,dur:b.dur,el:b.el}); });
+  st.push({type:"rest",dur:REST,el:"rest"});
+  st.push({type:"breath",dur:BR_CYC*BR_N,cyc:BR_N,el:"breath"});
+  return st;
+}
+
+/* ========== ホーム ========== */
+function tlBar(k){
+  let h="";
+  LVS[k].plan.forEach(([el,d])=>{ h+=`<span style="flex:${PREP};background:var(--rest);opacity:.35"></span><span style="flex:${d};background:${EL[el].c}"></span>`; });
+  h+=`<span style="flex:${REST};background:var(--rest);opacity:.6"></span><span style="flex:${BR_CYC*BR_N};background:${BR_C};opacity:.55"></span>`;
+  return `<div class="tl" aria-hidden="true">${h}</div>`;
+}
+function partsHTML(f){
+  const pts=partPts(), max=Math.max(1,...Object.values(pts));
+  if(!Object.keys(pts).length) return `<p class="muted" style="font-size:12.5px;margin:12px 0 0">1回終えるごとに、その日の種目が使う部位にポイントがたまります。${CYCLE}回ごとに見直して、少ない部位を次の${CYCLE}回で優先します。</p>`;
+  return `<details class="parts" ${f?"open":""}><summary>部位ごとのポイント${f?`（重点：${f.weak.map(p=>PN[p]).join("・")}）`:""}</summary>
+    <div class="pgrid">${PARTS.map(([id,n])=>{ const v=pts[id]||0, w=f&&f.weak.includes(id); return `<div class="prow${w?" weak":""}"><span>${n}</span><i style="width:${(v/max*100).toFixed(0)}%"></i><b class="num">${v}</b></div>`; }).join("")}</div>
+    <p class="muted" style="font-size:12px;margin:6px 0 0">${CYCLE}回ごとに、ポイントが少ない部位を次の${CYCLE}回で優先します。</p></details>`;
+}
+function renderHome(){
+  view="home"; clearFigs(); keepAwake(false); bgmStop(); stopSpeak(); try{ keepEl&&keepEl.pause(); }catch(e){}
+  const log=logs(), now=new Date();
+  const wk=log.filter(r=>(now-new Date(r.d))<7*864e5).length;
+  const f=activeFocus(), left=f?f.at+CYCLE-log.length:CYCLE-(log.length%CYCLE);
+  const nm=msgAt(memGet("msgn")||0), lastLv=memGet("lv")||"normal";
+  app.innerHTML=`
+  <header class="hero">
+    <h1>からだ美トレ</h1>
+    <p class="muted">床・壁・椅子・タオルだけでできるセルフケア。その日の体調に合わせて3つのレベルから選べます。最後は深呼吸で終わります。</p>
+  </header>
+  ${Object.keys(LVS).map(k=>{ const V=LVS[k], cnt={}; V.plan.forEach(([el,d])=>{ const key=el+d; cnt[key]=cnt[key]||[el,d,0]; cnt[key][2]++; });
+    return `<section class="card${k===lastLv?" picked":""}">
+    <div class="lvtop"><span class="lvname">${V.n}</span><span class="lvtime num">約${Math.round(totalOf(k)/60)}分</span></div>
+    ${tlBar(k)}
+    <div class="lvbreak">${Object.values(cnt).map(([el,d,c])=>`<i style="--c:${EL[el].c}">${EL[el].n} ${secText(d)}${c>1?`×${c}`:""}</i>`).join("")}</div>
+    <p class="muted" style="font-size:12.5px;margin:0">${V.note}。各種目の前に準備：休憩${PREP}秒、最後に休憩${REST}秒と深呼吸${BR_N}周。</p>
+    <button class="btn${k===lastLv?"":" sub"}" data-lv="${k}" style="width:100%">${V.n}のメニューを見る</button>
+  </section>`; }).join("")}
+  <p class="lvmsg">最後のメッセージ：「自己受容と自己愛」と「健全な境界線と慈愛」を交互に。次は「${esc(MSG[nm.g].theme)}」</p>
+  <p class="muted" style="font-size:12.5px;margin:0">姿勢や巡り、体のラインを整える動きを中心に組んでいます。</p>
+  <div class="stats">
+    <div class="stat">これまでの完了<b class="num">${log.length}回</b></div>
+    <div class="stat">この7日間<b class="num">${wk}回</b></div>
+    <div class="stat">${f?"重点期間":"次の見直しまで"}<b class="num">あと${left}回</b></div>
+  </div>
+  <p class="muted" id="cloudst" style="font-size:12px;margin:8px 0 0">記録の保存：${cloudState}</p>
+  ${partsHTML(f)}
+  <div class="foot-links"><button class="btn sub" id="toList">全トレーニング一覧（${EX.length}種目）</button></div>`;
+  app.querySelectorAll("[data-lv]").forEach(b=>b.onclick=()=>{ cur.lv=b.dataset.lv; memSet("lv",cur.lv); cur.menu=buildMenu(); renderPreview(); });
+  document.getElementById("toList").onclick=()=>{ location.hash="list"; };
+  window.scrollTo(0,0);
+}
+
+/* ========== メニュー確認 ========== */
+function renderPreview(){
+  view="preview"; clearFigs();
+  const prev=new Set(memGet("last")||[]), f=activeFocus(), n=logs().length;
+  const tools=[...new Set(cur.menu.map(b=>EXM[b.id].tool).filter(Boolean))];
+  const note=f?`重点期間（あと${f.at+CYCLE-n}回）なので、「${f.weak.map(p=>PN[p]).join("・")}」に効く種目を優先しました。`:prev.size?"前回と同じ種目は外してあります。":"";
+  app.innerHTML=`
+  <div class="bar"><button class="btn ghost" id="back" aria-label="ホームに戻る">← 戻る</button><h2>今日のメニュー（${LVS[cur.lv].n}）</h2><span class="muted num">約${Math.round(totalOf(cur.lv)/60)}分</span></div>
+  ${tools.length?`<p class="toolnote">今日使うもの：${tools.map(esc).join("／")}</p>`:""}
+  <div class="soundtest"><button class="btn sub small" id="stest">音のテスト</button><button class="btn ghost small" id="sroute">鳴らし方：${AMODE_N[audioMode]}</button><span class="muted" id="sstate"></span></div>
+  <p class="muted" style="font-size:12px;margin:0 0 12px">効果音とBGMが聞こえないときは、マナーモードを外す・音量を上げる・「鳴らし方」を切り替える、の順に試して、もう一度テストしてください。</p>
+  <p class="muted" style="font-size:13.5px;margin:0 0 14px">気に入らない種目は「入れ替え」で替えられます。${note}</p>
+  ${cur.menu.map((b,bi)=>{ const e=EXM[b.id]; return `
+    <div class="restrow">準備：休憩 ${PREP}秒（説明の読み上げ）</div>
+    <section class="block" style="--c:${EL[b.el].c}">
+      <div class="bhead"><b>${EL[b.el].n}</b><span class="num">${secText(b.dur)}</span></div>
+      <div class="item">
+        <div class="thumb" data-thumb="${b.id}"></div>
+        <div><div class="iname">${esc(e.name)}${e.sw==="side"?'<span class="tag">左右</span>':e.sw==="reverse"?'<span class="tag">逆回しあり</span>':""}${prev.has(b.id)?'<span class="tag">前回も</span>':""}${weakHits(e,f)?'<span class="tag focustag">重点</span>':""}${e.tool?`<span class="tag tooltag">${esc(e.tool)}</span>`:""}</div>
+        <div class="inote">${esc(e.tip)}</div></div>
+        <button class="btn sub small" data-swap="${bi}">入れ替え</button>
+      </div>
+    </section>`;}).join("")}
+  <div class="restrow">休憩 ${REST}秒</div>
+  <section class="block" style="--c:${BR_C}"><div class="bhead"><b>深呼吸</b><span class="num">${BR_N}周（${BR_CYC*BR_N}秒）</span></div>
+    <div class="item" style="grid-template-columns:1fr"><div class="inote" style="font-size:13px">3秒吸う → 2秒止める → 4秒吐く → 3秒止める</div></div></section>
+  <div class="restrow" style="--rest:var(--bal)">お疲れ様でした → メッセージ</div>
+  <div class="sticky"><div class="in"><button class="btn sub" id="reroll">作り直す</button><button class="btn" id="go">はじめる</button></div></div>`;
+  app.querySelectorAll("[data-thumb]").forEach(t=>mountFig(t,EXM[t.dataset.thumb],{anim:false}));
+  app.querySelectorAll("[data-swap]").forEach(b=>b.onclick=()=>{ const bi=+b.dataset.swap, y=window.scrollY, m=cur.menu[bi];
+    m.id=choose(m.el,cur.menu.map(x=>x.id)); renderPreview(); window.scrollTo(0,y); });
+  document.getElementById("stest").onclick=()=>{ FA.err=""; initAudio(); if(audioMode==="C") countdown(); else { pi(); setTimeout(pi,400); setTimeout(pon,800); }
+    setTimeout(()=>{ if(!BGM.out&&!BGM.file){ bgmStart(); setTimeout(()=>{ if(view==="preview") bgmStop(); },6000); } },audioMode==="C"?4300:1600);
+    const show=()=>{ const s=document.getElementById("sstate"); if(!s) return;
+      s.textContent=audioMode==="C"?(FA.err?`（再生できません：${FA.err}）`:FA.ok?"（再生できています）":"（確認中…）"):actx?`（${actx.state==="running"?"再生できる状態":"止まっている状態："+actx.state}）`:"（音を使えない環境です）"; };
+    setTimeout(show,500); setTimeout(show,2200); };
+  document.getElementById("sroute").onclick=e=>{ audioMode={A:"B",B:"C",C:"A"}[audioMode]; preferStream=audioMode==="B";
+    try{ localStorage.setItem("bitore-amode",audioMode); }catch(err){}
+    e.target.textContent="鳴らし方："+AMODE_N[audioMode]; FA.err=""; const s=document.getElementById("sstate"); if(s) s.textContent="";
+    initAudio(); if(audioMode!=="C"&&actx) setRoute(preferStream); pi(); setTimeout(pon,400); };
+  document.getElementById("reroll").onclick=()=>{ cur.menu=buildMenu(); renderPreview(); };
+  document.getElementById("back").onclick=renderHome;
+  document.getElementById("go").onclick=()=>{ initAudio(); unlockSpeech(); startRun(); };
+}
+
+/* ========== 実行 ========== */
+function startRun(){
+  memSet("last",cur.menu.map(b=>b.id));
+  cur.result=null; cur.steps=buildSteps(); cur.i=0; cur.el=0; paused=false;
+  keepAwake(true); view="run"; bgmStart(); renderStep();
+}
+function progHTML(){
+  return cur.steps.map((s,i)=>`<span class="${i<cur.i?"done":i===cur.i?"cur":""}" data-pi="${i}" style="flex:${s.dur};--c:${s.type==="prep"||s.type==="rest"?"var(--rest)":EI(s.el).c}"></span>`).join("");
+}
+let runFig=null;
+function breathSVG(){
+  return `<svg viewBox="0 0 240 240" role="img" aria-label="呼吸のガイド。正方形の辺に沿って点が進みます">
+    <rect x="40" y="40" width="160" height="160" rx="4" fill="none" stroke="var(--sunk)" stroke-width="8"/>
+    <line id="bside" x1="40" y1="200" x2="40" y2="200" stroke="${BR_C}" stroke-width="8" stroke-linecap="round"/>
+    <text x="26" y="124" font-size="11" fill="var(--muted)" text-anchor="middle" transform="rotate(-90 26 120)">吸う 3秒</text>
+    <text x="120" y="30" font-size="11" fill="var(--muted)" text-anchor="middle">止める 2秒</text>
+    <text x="214" y="124" font-size="11" fill="var(--muted)" text-anchor="middle" transform="rotate(90 214 120)">吐く 4秒</text>
+    <text x="120" y="222" font-size="11" fill="var(--muted)" text-anchor="middle">止める 3秒</text>
+    <circle id="bdot" cx="40" cy="200" r="11" fill="${BR_C}"/>
+    <text id="bnum" x="120" y="126" font-size="64" font-weight="800" fill="var(--ink)" text-anchor="middle" style="font-family:var(--font-d)">3</text>
+    <text id="bph" x="120" y="160" font-size="18" font-weight="700" fill="${BR_C}" text-anchor="middle">吸う</text>
+  </svg>`;
+}
+const stepsHTML=e=>`<div class="panel" style="--c:${EL[e.el].c}"><h3>動き方</h3><ol>${e.steps.map(s=>`<li>${esc(s)}</li>`).join("")}</ol></div>
+  <div class="panel" style="--c:var(--str)"><h3>注意事項</h3><ul class="care">${e.care.map(s=>`<li>${esc(s)}</li>`).join("")}<li>痛みやしびれが出たら、すぐに中止する</li></ul></div>`;
+function renderStep(){
+  clearFigs(); runFig=null;
+  Object.assign(cur,{half:false,lastSec:null,lastHalf:null,announced:false,lastPhase:null,said:false,goSaid:false,soon:false,nextShown:false,cdDone:false,cdHalf:false});
+  stopSpeak();
+  const st=cur.steps[cur.i];
+  if(st.type==="prep"){
+    const e=EXM[st.next];
+    app.innerHTML=`
+    ${topHTML()}
+    <div class="phase"><span class="chip" style="--c:var(--rest)">準備：休憩</span><span class="chip" style="--c:${EL[st.el].c}">次は ${EL[st.el].n}（${secText(cur.steps[cur.i+1].dur)}）</span></div>
+    <h2 class="runname">${esc(e.name)}</h2>
+    <p class="target" style="--c:${EL[st.el].c}"><b>使う場所</b>${esc(e.target)}</p>
+    ${e.tool?`<p class="toolnote">用意するもの：${esc(e.tool)}</p>`:""}
+    <div class="stage" id="stage"><div class="cd" id="cd"><span></span></div><div class="nextlabel on">準備：休憩</div>${e.view?`<div class="viewtag">${e.view}</div>`:""}</div>
+    <div class="restbig"><div class="n num" id="tnum">${mmss(st.dur)}</div><div class="muted" style="font-size:13px;margin-top:6px">${esc(e.tip)}</div></div>
+    ${ctrlHTML()}
+    ${stepsHTML(e)}`;
+    runFig=mountFig(document.getElementById("stage"),e,{keep:true});
+  } else if(st.type==="rest"){
+    app.innerHTML=`
+    ${topHTML()}
+    <div class="phase"><span class="chip" style="--c:var(--rest)">休憩</span><span class="chip" style="--c:${BR_C}">次は 深呼吸</span></div>
+    <h2 class="runname">休憩です</h2>
+    <div class="restbig"><div class="n num" id="tnum">${mmss(st.dur)}</div><div class="muted" style="font-size:13px;margin-top:6px">肩の力を抜いて、水分をとりましょう</div></div>
+    ${ctrlHTML()}
+    <div class="panel" style="--c:${BR_C}"><h3>次：深呼吸（${BR_N}周）</h3><p>3秒吸う → 2秒止める → 4秒吐く → 3秒止める。正方形の辺の上を点が進むのに合わせて呼吸します。</p></div>
+    <div class="stage" id="stage"><div class="cd" id="cd"><span></span></div><div class="nextlabel" id="nextlabel"></div></div>`;
+    runFig=mountFig(document.getElementById("stage"),REST_FIG,{keep:true});
+    speak("休憩です。肩の力を抜いて、呼吸を整えましょう。");
+  } else if(st.type==="breath"){
+    app.innerHTML=`
+    ${topHTML()}
+    <div class="phase"><span class="chip" style="--c:${BR_C}">深呼吸</span><span class="muted num" id="bcyc" style="font-size:12.5px"></span></div>
+    <h2 class="runname">呼吸を整える</h2>
+    <div class="stage breath">${breathSVG()}</div>
+    <div style="height:12px"></div>
+    ${ctrlHTML()}
+    <div class="panel" style="--c:${BR_C}"><h3>やり方</h3><ol>
+      <li>楽な姿勢で座るか立ち、肩の力を抜く。</li>
+      <li>点が左の辺を上る3秒で、鼻からゆっくり吸う。</li>
+      <li>上の辺を横に進む2秒は、息を止めて体の力を抜く。</li>
+      <li>右の辺を下る4秒で、口から細く長く吐く。</li>
+      <li>下の辺を戻る3秒は、吐ききったまま止める。苦しければ無理に止めず、自然に吸ってOK。</li></ol></div>`;
+  } else {
+    const e=EXM[st.ex];
+    app.innerHTML=`
+    ${topHTML()}
+    <div class="phase"><span class="chip" style="--c:${EL[st.el].c}">${EL[st.el].n}</span>${e.tool?`<span class="chip" style="--c:var(--tool)">${esc(e.tool)}</span>`:""}</div>
+    <h2 class="runname">${esc(e.name)}</h2><p class="target" style="--c:${EL[st.el].c}"><b>使う場所</b>${esc(e.target)}</p>
+    <div class="stage" id="stage"><div class="cd" id="cd"><span></span></div><div class="nextlabel" id="nextlabel"></div><div class="banner" id="banner"></div>${e.view?`<div class="viewtag">${e.view}</div>`:""}${e.sw?`<div class="sideinfo" id="sideinfo">${e.sw==="side"?"前半：片側":"前半：前回し"}</div>`:""}</div>
+    <div class="timerrow">
+      <div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--sunk)" stroke-width="10"/><circle id="ringc" cx="60" cy="60" r="52" fill="none" stroke="${EL[st.el].c}" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="0"/></svg><div class="t"><div><span id="tnum">${mmss(st.dur)}</span><small>のこり</small></div></div></div>
+      <div class="panel" style="margin:0;--c:${EL[st.el].c}"><h3>目安</h3><p class="lvnote" style="font-size:14px">${esc(e.tip)}</p></div>
+    </div>
+    ${ctrlHTML()}
+    ${stepsHTML(e)}`;
+    runFig=mountFig(document.getElementById("stage"),e,{keep:true});
+  }
+  bindCtrls(); updateRun();
+  window.scrollTo(0,0);
+}
+function topHTML(){ return `<div class="runtop"><button class="btn ghost" id="quit" aria-label="中止する">✕</button><div class="prog" id="prog">${progHTML()}</div><span class="left num" id="left"></span></div>`; }
+function ctrlHTML(){ return `<div class="ctrls"><button class="btn sub" id="prev">◀ 戻る</button><button class="btn" id="pause">${paused?"▶ 再開":"❚❚ 一時停止"}</button><button class="btn sub" id="skip">次へ ▶</button></div>
+  <div class="sound"><button class="btn ghost small" id="bgm" aria-pressed="${bgmOn}">${bgmOn?"BGMあり":"BGMなし"}</button><button class="btn ghost small" id="snd" aria-pressed="${soundOn}">${soundOn?"音声あり":"音声なし"}</button></div>`; }
+function bindCtrls(){
+  document.getElementById("pause").onclick=togglePause;
+  document.getElementById("skip").onclick=()=>goStep(cur.i+1);
+  document.getElementById("prev").onclick=()=>goStep(cur.el>3000?cur.i:cur.i-1);
+  document.getElementById("snd").onclick=e=>{ soundOn=!soundOn; e.target.textContent=soundOn?"音声あり":"音声なし"; e.target.setAttribute("aria-pressed",soundOn); initAudio(); if(!soundOn) stopSpeak(); };
+  document.getElementById("bgm").onclick=e=>{ bgmOn=!bgmOn; e.target.textContent=bgmOn?"BGMあり":"BGMなし"; e.target.setAttribute("aria-pressed",bgmOn); initAudio(); if(!BGM.out&&!BGM.file&&bgmOn) bgmStart(); bgmUpdate(); };
+  document.getElementById("quit").onclick=askQuit;
+}
+function togglePause(){ paused=!paused; if(paused) stopSpeak(); const b=document.getElementById("pause"); if(b) b.textContent=paused?"▶ 再開":"❚❚ 一時停止"; initAudio(); bgmUpdate(); }
+function goStep(i){ cur.el=0; if(i<0) i=0; if(i>=cur.steps.length){ finishRun(); return; } cur.i=i; renderStep(); }
+function askQuit(){
+  const was=paused; paused=true; bgmUpdate();
+  ov.innerHTML=`<div class="overlay"><div class="dialog" role="dialog" aria-modal="true" aria-labelledby="qt"><h3 id="qt">トレーニングを中止しますか？</h3><p class="muted" style="margin:0;font-size:14px">ここまでの分は記録されません。</p><div class="row"><button class="btn sub" id="no">つづける</button><button class="btn" id="yes">中止する</button></div></div></div>`;
+  document.getElementById("no").onclick=()=>{ ov.innerHTML=""; paused=was; bgmUpdate(); };
+  document.getElementById("yes").onclick=()=>{ ov.innerHTML=""; paused=false; renderHome(); };
+}
+function tickRun(dt){
+  if(paused||!cur.steps) return;
+  const st=cur.steps[cur.i]; if(!st) return;
+  cur.el+=dt;
+  if(cur.el>=st.dur*1000){ if(st.type!=="breath"&&audioMode!=="C") pon(); goStep(cur.i+1); return; }
+  updateRun();
+}
+function updateBreath(st){
+  const t=cur.el/1000, cyc=Math.min(st.cyc,Math.floor(t/BR_CYC)+1), u=t%BR_CYC;
+  let acc=0, ph=0; for(;ph<3;ph++){ if(u<acc+BR_PH[ph][1]) break; acc+=BR_PH[ph][1]; }
+  const len=BR_PH[ph][1], p=Math.min(1,(u-acc)/len), left=Math.max(1,Math.ceil(len-(u-acc)));
+  const C=[[40,200],[40,40],[200,40],[200,200],[40,200]], a=C[ph], b=C[ph+1];
+  const x=a[0]+(b[0]-a[0])*p, y=a[1]+(b[1]-a[1])*p;
+  const set=(id,k,v)=>{ const n=document.getElementById(id); if(n) n.setAttribute(k,v); };
+  set("bdot","cx",x.toFixed(1)); set("bdot","cy",y.toFixed(1));
+  set("bside","x1",a[0]); set("bside","y1",a[1]); set("bside","x2",x.toFixed(1)); set("bside","y2",y.toFixed(1));
+  const bn=document.getElementById("bnum"); if(bn) bn.textContent=left;
+  const bp=document.getElementById("bph"); if(bp) bp.textContent=BR_PH[ph][0];
+  const bc=document.getElementById("bcyc"); if(bc) bc.textContent=`${cyc} / ${st.cyc} 周`;
+  const key=cyc*10+ph; if(cur.lastPhase!==key){ cur.lastPhase=key; speak(BR_PH[ph][2]); }
+}
+function updateRun(){
+  const st=cur.steps[cur.i], rem=st.dur-cur.el/1000, sec=Math.ceil(rem);
+  const tn=document.getElementById("tnum"); if(tn){ tn.textContent=mmss(rem); tn.classList.toggle("warn",sec<=3); }
+  const rc=document.getElementById("ringc"); if(rc) rc.setAttribute("stroke-dashoffset",(326.7*(cur.el/1000/st.dur)).toFixed(1));
+  const done=cur.steps.slice(0,cur.i).reduce((s,x)=>s+x.dur,0)+cur.el/1000;
+  const lf=document.getElementById("left"); if(lf) lf.textContent="残り "+mmss(totalOf(cur.lv)-done);
+  const ps=document.querySelector('.prog [data-pi="'+cur.i+'"]'); if(ps) ps.style.setProperty("--p",(cur.el/10/st.dur).toFixed(1)+"%");
+  if(st.type==="breath"){ updateBreath(st); return; }
+  if(audioMode==="C"){ if(sec===3&&!cur.cdDone&&cur.el>0&&rem>2.6){ cur.cdDone=true; countdown(); } }
+  else if(sec>=1&&sec<=3&&cur.lastSec!==sec&&cur.el>0){ cur.lastSec=sec; pi(); }
+  let cdn=sec<=3?sec:0;
+  /* 準備：残り25秒〜5秒で、メニュー名・説明・注意事項を読み上げる */
+  if(st.type==="prep"){
+    if(!cur.said&&rem<=SAY_FROM&&rem>SAY_TO+2){ cur.said=true; speak(EXM[st.next].say); }
+    if(rem<=SAY_TO&&!cur.goSaid){ cur.goSaid=true; stopSpeak(); speak("それでは始めます。"); }
+  }
+  if(st.type==="rest"&&rem<=16&&!cur.goSaid){ cur.goSaid=true; speak("最後に深呼吸をしましょう。3秒吸って、2秒止めて、4秒吐いて、3秒止める、を3周します。"); }
+  if(st.type==="ex"){
+    const e=EXM[st.ex];
+    if(e.sw&&!cur.half){
+      const hs=Math.ceil(st.dur/2-cur.el/1000);
+      if(hs<=6.5&&!cur.announced){ cur.announced=true; speak(e.sw==="side"?"反対側に入れ替えます。":"逆回しに入れ替えます。"); }
+      if(hs<=3&&hs>=1){ cdn=hs;
+        if(audioMode==="C"){ if(hs===3&&!cur.cdHalf&&(st.dur/2-cur.el/1000)>2.6){ cur.cdHalf=true; countdown(); } }
+        else if(cur.lastHalf!==hs){ cur.lastHalf=hs; pi(); } }
+      if(cur.el>=st.dur*500){
+        cur.half=true; if(runFig) runFig.setMode(e.sw==="side",e.sw==="reverse");
+        const bn=document.getElementById("banner"); if(bn){ bn.textContent=e.sw==="side"?"反対側へ":"逆回しへ"; bn.classList.remove("on"); void bn.offsetWidth; bn.classList.add("on"); setTimeout(()=>bn.classList.remove("on"),2600); }
+        const si=document.getElementById("sideinfo"); if(si) si.textContent=e.sw==="side"?"後半：反対側":"後半：逆回し";
+        if(audioMode!=="C") pon(); try{ navigator.vibrate&&navigator.vibrate([80,60,80]); }catch(err){}
+      }
+    }
+    if(e.cue){ const el=cur.el/1000, ph=el%e.cue.every, pv=(el-0.1)%e.cue.every;
+      e.cue.at.forEach(([s,w])=>{ const hit=s===0?(ph<pv&&el>1):(pv<s&&ph>=s); if(hit&&rem>4){ speak(w); const bn=document.getElementById("banner"); if(bn){ bn.textContent=w; bn.classList.remove("on"); void bn.offsetWidth; bn.classList.add("on"); setTimeout(()=>bn.classList.remove("on"),2600); } if(audioMode!=="C") cueBeep(); } }); }
+    if(rem<=7&&!cur.soon){ cur.soon=true; speak("もうすぐ休憩です。"); }
+    const nx=cur.steps[cur.i+1];
+    if(sec<=3&&!cur.nextShown&&nx){ cur.nextShown=true; showNext(nx); }
+  }
+  const cd=document.getElementById("cd"); if(cd){ cd.classList.toggle("on",cdn>0); if(cdn>0) cd.firstChild.textContent=cdn; }
+}
+function showNext(nx){
+  const stage=document.getElementById("stage"); if(!stage) return;
+  const label=nx.type==="prep"?"次：準備：休憩（"+EXM[nx.next].name+"）":nx.type==="rest"?"次：休憩":"";
+  if(!label) return;
+  stage.querySelectorAll(":scope > svg").forEach(n=>n.remove());
+  ["banner","sideinfo"].forEach(id=>{ const n=document.getElementById(id); if(n) n.style.display="none"; });
+  figs=figs.filter(f=>f!==runFig); runFig=mountFig(stage,nx.type==="prep"?EXM[nx.next]:REST_FIG,{keep:true});
+  const nl=document.getElementById("nextlabel"); if(nl){ nl.textContent=label; nl.classList.add("on"); }
+}
+function finishRun(){ recordDone(); speak("お疲れ様でした。"); view="msg"; keepAwake(false); clearFigs(); renderMsg(); }
+
+/* ========== メッセージ・終わり ========== */
+function renderMsg(){
+  view="msg"; const {g,i,n}=cur.result.msg, G=MSG[g], it=G.list[i];
+  app.innerHTML=`<div class="msg">
+    <p class="sec-t" style="margin:0">お疲れ様でした</p>
+    <article class="msgcard" style="--c:${G.c}"><div class="msgtheme">${esc(G.theme)}　${i+1} / 10</div><h2>${esc(it[0])}</h2><p>${esc(it[1])}</p></article>
+    <button class="btn" id="nx">終わる</button>
+  </div>`;
+  document.getElementById("nx").onclick=renderDone;
+  window.scrollTo(0,0);
+}
+function recordDone(){
+  const log=logs(); log.push({d:new Date().toISOString(),lv:cur.lv,ids:cur.menu.map(b=>b.id)}); memSet("log",log);
+  const pts=partPts(), gain={};
+  cur.menu.forEach(b=>EXM[b.id].p.forEach(p=>{ pts[p]=(pts[p]||0)+1; gain[p]=(gain[p]||0)+1; })); memSet("parts",pts);
+  let newF=null; if(log.length%CYCLE===0){ newF=computeFocus(log.length); memSet("focus",newF); }
+  const n=memGet("msgn")||0, m=msgAt(n); memSet("msgn",n+1);
+  cur.result={log,gain,newF,msg:{...m,n}};
+}
+function renderDone(){
+  view="done"; bgmStop(); try{ keepEl&&keepEl.pause(); }catch(e){}
+  const {log,gain,newF}=cur.result;
+  app.innerHTML=`<div class="donebox">
+    <h1>今日もおつかれさまでした</h1>
+    <p class="muted" style="margin:0">今日は「${LVS[cur.lv].n}」。これで通算 <b class="num" style="color:var(--ink)">${log.length}回</b> です。</p>
+    <div class="donelist">${cur.menu.map(b=>`<div><span style="color:${EL[b.el].c};font-weight:700">${EL[b.el].n}</span><span>${esc(EXM[b.id].name)}</span></div>`).join("")}</div>
+    <div class="donelist"><p style="margin:0 0 6px;font-weight:700">今回たまったポイント</p><p style="margin:0;font-size:13.5px;line-height:1.8">${Object.entries(gain).sort((a,b)=>b[1]-a[1]).map(([p,v])=>`${PN[p]} <b class="num">+${v}</b>`).join("　")}</p></div>
+    ${newF?`<div class="panel" style="--c:var(--bal);margin:0"><h3>${log.length}回達成：見直しました</h3><p>次の${CYCLE}回は、ポイントが少ない「${newF.weak.map(p=>PN[p]).join("・")}」に効く種目を優先します。</p></div>`:`<p class="muted" style="margin:0;font-size:13px">次の見直しまで あと${CYCLE-(log.length%CYCLE)}回</p>`}
+    <button class="btn" id="home">ホームへ</button>
+  </div>`;
+  document.getElementById("home").onclick=renderHome;
+  window.scrollTo(0,0);
+}
+
+/* ========== 全トレーニング一覧 ========== */
+function renderList(){
+  view="list"; clearFigs();
+  app.innerHTML=`<div class="bar"><button class="btn ghost" id="back">← 戻る</button><h2>全トレーニング一覧</h2></div>
+  <p class="muted" style="font-size:13.5px;margin:0">毎回、それぞれの要素から1種目ずつ選ばれます。「くわしく」で動き方を読めます。</p>
+  ${Object.keys(EL).map(el=>`<div class="lhead" style="--c:${EL[el].c}"><b>${EL[el].n}</b><span class="muted" style="font-size:12.5px">${EX.filter(e=>e.el===el).length}種目</span></div>
+  <div class="lgrid">${EX.filter(e=>e.el===el).map(e=>`<div class="lcard" style="--c:${EL[el].c}"><div class="fig" data-fig="${e.id}"></div><div class="b"><div class="n">${esc(e.name)}</div>
+    <div class="inote">${esc(e.target)}</div>
+    <details><summary>くわしく</summary><ol style="padding-left:1.2em;font-size:12.5px;margin:6px 0 0">${e.steps.map(s=>`<li>${esc(s)}</li>`).join("")}</ol></details></div></div>`).join("")}</div>`).join("")}`;
+  app.querySelectorAll("[data-fig]").forEach(t=>mountFig(t,EXM[t.dataset.fig]));
+  document.getElementById("back").onclick=()=>{ history.length>1?history.back():(location.hash="",renderHome()); };
+  window.scrollTo(0,0);
+}
+
+/* ========== 起動 ========== */
+function route(){ if(location.hash==="#list") renderList(); else if(view==="list"||view==="home") renderHome(); }
+window.addEventListener("hashchange",route);
+document.addEventListener("keydown",e=>{ if(view==="run"&&e.code==="Space"&&e.target===document.body){ e.preventDefault(); togglePause(); } });
+location.hash==="#list"?renderList():renderHome();
+requestAnimationFrame(t=>{ last=t; requestAnimationFrame(loop); });
+
+</script>
+<script>if("serviceWorker" in navigator){ window.addEventListener("load",()=>{ navigator.serviceWorker.register("sw.js").catch(()=>{}); }); }</script>
+</body>
+</html>
